@@ -3,37 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In - ILAVARTA</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <title>ILAVARTA | Secure Login Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 
-<body class="login-page">
+    <style>
+        /* ==========================================
+           ILAVARTA AUTHENTICATION PALETTE
+        ========================================== */
+        :root {
+            --c-indigo: #0F172A; --c-teal: #4A7C6F; --c-crimson: #9C2F3B;
+            --c-offwhite: #F8FAFC; --c-charcoal: #1E293B; --c-gold: #C9A66B;
+            --font-h: 'Playfair Display', serif; --font-b: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
-    <div class="login-container">
-        <h2>Sign In to ILAVARTA</h2>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-b); background: var(--c-offwhite); color: var(--c-charcoal); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+
+        /* --- SPLIT SCREEN LAYOUT --- */
+        .auth-container { display: flex; width: 1000px; height: 600px; background: #fff; border-radius: 30px; box-shadow: 0 30px 60px rgba(15, 23, 42, 0.15); overflow: hidden; }
+
+        /* Left Branding Panel */
+        .auth-banner { width: 45%; background: linear-gradient(135deg, var(--c-indigo), #1A2542); color: white; padding: 50px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;}
+        .auth-banner::after { content: '\f219'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: -50px; bottom: -50px; font-size: 300px; opacity: 0.05; color: var(--c-gold); transform: rotate(-15deg); }
+        .banner-logo h1 { font-family: var(--font-h); font-size: 36px; color: var(--c-gold); letter-spacing: 2px; margin-bottom: 5px;}
+        .banner-logo p { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; color: rgba(255,255,255,0.7); }
+        .banner-text h2 { font-family: var(--font-h); font-size: 32px; margin-bottom: 15px; line-height: 1.3; }
+        .banner-text p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+        /* Right Form Panel */
+        .auth-form-wrap { width: 55%; padding: 60px; position: relative; }
         
-        <form action="#">
+        /* Form Sections */
+        .auth-section { display: none; animation: fadeIn 0.5s ease; height: 100%; flex-direction: column; justify-content: center;}
+        .auth-section.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .auth-header { margin-bottom: 40px; }
+        .auth-header h2 { font-size: 28px; color: var(--c-indigo); margin-bottom: 10px; font-family: var(--font-h); }
+        .auth-header p { font-size: 14px; color: #64748b; }
+
+        /* Inputs */
+        .input-group { margin-bottom: 25px; position: relative; }
+        .input-group label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;}
+        .auth-input { width: 100%; padding: 16px 20px 16px 50px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 14px; font-family: var(--font-b); transition: var(--transition); background: #f8fafc; }
+        .auth-input:focus { border-color: var(--c-gold); background: #fff; outline: none; box-shadow: 0 0 0 4px rgba(201, 166, 107, 0.15); }
+        .input-icon { position: absolute; left: 18px; top: 40px; color: #94a3b8; font-size: 18px; transition: var(--transition); }
+        .auth-input:focus + .input-icon { color: var(--c-gold); }
+
+        /* OTP Input Boxes (High-End) */
+        .otp-grid { display: flex; gap: 15px; margin-bottom: 30px; justify-content: center;}
+        .otp-box { width: 60px; height: 70px; text-align: center; font-size: 28px; font-weight: 800; border: 2px solid #e2e8f0; border-radius: 14px; background: #f8fafc; color: var(--c-indigo); transition: var(--transition); font-family: var(--font-b); }
+        .otp-box:focus { border-color: var(--c-teal); outline: none; background: #fff; box-shadow: 0 5px 15px rgba(74, 124, 111, 0.2); transform: translateY(-2px);}
+
+        /* Buttons */
+        .btn-submit { background: var(--c-indigo); color: white; border: none; padding: 18px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; transition: var(--transition); width: 100%; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px;}
+        .btn-submit:hover { background: var(--c-gold); color: var(--c-indigo); box-shadow: 0 10px 25px rgba(201, 166, 107, 0.3); transform: translateY(-2px);}
+
+        /* Toggles */
+        .auth-footer { text-align: center; font-size: 13px; color: #64748b; font-weight: 600; }
+        .auth-footer span { color: var(--c-teal); cursor: pointer; font-weight: 800; transition: var(--transition); }
+        .auth-footer span:hover { color: var(--c-gold); text-decoration: underline; }
+        
+        .resend-text { text-align: center; font-size: 13px; color: #64748b; font-weight: 600; margin-top: 20px;}
+        .resend-text span { color: var(--c-gold); cursor: pointer; }
+
+        /* Secure Badge */
+        .secure-badge { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; justify-content: center; margin-top: 30px; }
+        .secure-badge i { color: var(--c-teal); }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    
+    <div class="auth-banner">
+        <div class="banner-logo">
+            <h1>ILAVARTA</h1>
+            <p>Global E-Commerce Hub</p>
+        </div>
+        <div class="banner-text">
+            <h2>Welcome Back to Your Global Store.</h2>
+            <p>Access your seller dashboard, manage inventory, and track global orders securely from one unified interface.</p>
+        </div>
+    </div>
+
+    <div class="auth-form-wrap">
+        
+        <div id="sec-login" class="auth-section active">
+            <div class="auth-header">
+                <h2>Seller Login</h2>
+                <p>Enter your credentials to access the dashboard.</p>
+            </div>
+            
             <div class="input-group">
-                <label>Email or Mobile Number</label>
-                <input type="text" placeholder="Enter your email or phone" required>
+                <label>Email Address or Seller ID</label>
+                <input type="email" class="auth-input" placeholder="e.g. founder@ilavarta.com">
+                <i class="fa-solid fa-envelope input-icon"></i>
+            </div>
+            
+            <div class="input-group">
+                <label>Password <a href="forgot-password.html" style="float:right; text-transform:none; color:var(--c-teal); cursor:pointer; text-decoration:none; font-weight:800;">Forgot Password?</a></label>
+                <input type="password" class="auth-input" placeholder="••••••••••••">
+                <i class="fa-solid fa-lock input-icon"></i>
             </div>
 
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" placeholder="Enter your password" required>
-                
-                <div style="text-align: right; margin-top: 8px;">
-                    <a href="forgot-password.html" style="color: var(--burnt-crimson); text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.3s;">forgot-password</a>
+            <button class="btn-submit" onclick="showOTPSection('login')">
+                Secure Login <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="auth-footer">
+                New to ILAVARTA? <span onclick="switchView('sec-signup')">Create Seller Account</span>
+            </div>
+            
+            <div class="secure-badge"><i class="fa-solid fa-shield-halved"></i> 256-bit SSL Encrypted Connection</div>
+        </div>
+
+        <div id="sec-signup" class="auth-section">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Start your global selling journey today.</p>
+            </div>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" class="auth-input" style="padding-left:20px;" placeholder="Kuldeep">
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" class="auth-input" style="padding-left:20px;" placeholder="Singh">
                 </div>
             </div>
 
-            <button type="submit" class="btn-auth btn-primary">SIGN IN</button>
-        </form>
+            <div class="input-group">
+                <label>Mobile Number (For OTP)</label>
+                <input type="tel" class="auth-input" placeholder="+91 98765 43210">
+                <i class="fa-solid fa-phone input-icon"></i>
+            </div>
 
-        <a href="signup.html" class="btn-auth btn-secondary" style="display: block; box-sizing: border-box; text-decoration: none;">CREATE NEW ACCOUNT</a>
+            <button class="btn-submit" onclick="showOTPSection('signup')">
+                Verify Mobile Number <i class="fa-solid fa-shield-check"></i>
+            </button>
 
-        <a href="index.html" class="text-link">← Back to Home Page</a>
+            <div class="auth-footer">
+                Already have an account? <span onclick="switchView('sec-login')">Login Here</span>
+            </div>
+        </div>
+
+        <div id="sec-otp" class="auth-section">
+            <div class="auth-header" style="text-align: center;">
+                <h2><i class="fa-solid fa-mobile-screen" style="color:var(--c-teal); font-size:40px; margin-bottom:15px;"></i><br>Enter OTP</h2>
+                <p id="otp-message">We have sent a secure 4-digit code to your registered device.</p>
+            </div>
+            
+            <div class="otp-grid">
+                <input type="text" class="otp-box" maxlength="1" onkeyup="moveToNext(this, 'otp2')">
+                <input type="text" class="otp-box" id="otp2" maxlength="1" onkeyup="moveToNext(this, 'otp3')">
+                <input type="text" class="otp-box" id="otp3" maxlength="1" onkeyup="moveToNext(this, 'otp4')">
+                <input type="text" class="otp-box" id="otp4" maxlength="1" onkeyup="verifyOTP()">
+            </div>
+
+            <button class="btn-submit" style="background:var(--c-teal);" onclick="verifyOTP()">
+                Verify & Proceed <i class="fa-solid fa-check-double"></i>
+            </button>
+
+            <div class="resend-text">
+                Didn't receive code? <span onclick="alert('OTP Resent Successfully!')">Resend OTP</span>
+            </div>
+            <div class="auth-footer" style="margin-top: 20px;">
+                <span onclick="switchView('sec-login')"><i class="fa-solid fa-arrow-left"></i> Back to Login</span>
+            </div>
+        </div>
+
     </div>
-<script src="translator.js"></script>
+</div>
+
+<script>
+    // Switch between Login, Signup, and OTP forms smoothly
+    function switchView(viewId) {
+        document.querySelectorAll('.auth-section').forEach(el => el.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+    }
+
+    // Trigger OTP Section dynamically
+    function showOTPSection(type) {
+        let msg = document.getElementById('otp-message');
+        if(type === 'login') {
+            msg.innerHTML = "To keep your account secure, please enter the OTP sent to your email <b>fo***@ilavarta.com</b>";
+        } else {
+            msg.innerHTML = "Please enter the OTP sent to your mobile number to verify your identity.";
+        }
+        switchView('sec-otp');
+    }
+
+    // Auto-move cursor to next OTP box
+    function moveToNext(current, nextFieldID) {
+        if (current.value.length >= current.maxLength) {
+            document.getElementById(nextFieldID).focus();
+        }
+    }
+
+    // Final Verification
+    function verifyOTP() {
+        alert("✅ OTP Verified Successfully! Redirecting to Dashboard...");
+        // In reality, this will redirect to admin-panel.html or seller-dashboard.html
+    }
+</script>
+
 </body>
 </html>

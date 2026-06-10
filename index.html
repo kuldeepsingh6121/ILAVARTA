@@ -3,225 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ilavarta | Discover the Center of Excellence</title>
-    <link rel="stylesheet" href="style.css">
+    <title>ILAVARTA | Discover the Center of Excellence</title>
     
-    <!-- Premium Google Fonts: Cinzel & Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome CDN: Premium Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
-        /* Basic Reset */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background-color: #ebe5e5; color: #333; }
+        /* ==========================================
+           ILAVARTA 100-YEAR FUTURISTIC PALETTE
+        ========================================== */
+        :root {
+            --c-dark: #0B1120;       
+            --c-indigo: #1E293B;     
+            --c-gold: #D4AF37;       
+            --c-offwhite: #F8FAFC;
+            --c-text: #334155;
+            --font-h: 'Cinzel', serif;
+            --font-b: 'Plus Jakarta Sans', sans-serif;
+            --shadow-soft: 0 10px 40px rgba(0,0,0,0.05);
+            --shadow-hover: 0 20px 40px rgba(212, 175, 55, 0.15);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-b); background-color: var(--c-offwhite); color: var(--c-text); overflow-x: hidden; }
         
-        /* Header & Navigation */
-        header { background-color: #131921; color: #fff; padding: 12px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #D4AF37; }
+        /* --- ULTRA TRANSPARENT GLASSMORPHISM HEADER --- */
+        header { 
+            background: rgba(11, 17, 32, 0.65); /* More transparent for better glass effect */
+            backdrop-filter: blur(15px); /* Stronger blur */
+            -webkit-backdrop-filter: blur(15px);
+            padding: 15px 40px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; 
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2); 
+        }
         
-        /* Hyper-Premium Royal Logo Text Styling */
-        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo { display: flex; align-items: center; gap: 15px; cursor: pointer; text-decoration: none;}
+        .logo img { height: 45px; transition: var(--transition); }
+        .logo img:hover { transform: scale(1.05); }
         .logo span { 
-            font-family: 'Cinzel', serif; 
-            font-size: 28px; 
-            font-weight: 700; 
-            letter-spacing: 3px; 
+            font-family: var(--font-h); font-size: 28px; font-weight: 900; letter-spacing: 4px; 
             background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 50%, #B38728 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.6));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
         }
         
-        /* Perfect Search Bar Layout */
-        .search-container { display: flex; flex: 0.6; max-width: 650px; height: 38px; }
-        .search-container input { flex: 1; padding: 0 15px; font-size: 14px; border: none; border-radius: 4px 0 0 4px; outline: none; }
-        .search-container button { background-color: #febd69; border: none; width: 42px; height: 100%; font-size: 16px; border-radius: 0 4px 4px 0; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; color: #131921; }
-        .search-container button:hover { background-color: #f3a847; }
+        /* --- ADVANCED SEARCH BAR --- */
+        .search-container { display: flex; flex: 0.9; height: 30px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 1px solid transparent; transition: var(--transition);}
+        .search-container:focus-within { border-color: var(--c-gold); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); }
+        .search-category { background: #f1f5f9; border: none; padding: 0 8px; font-family: var(--font-b); font-size: 13px; color: #475569; outline: none; cursor: pointer; border-right: 1px solid #e2e8f0; font-weight: 700; max-width: 150px;}
+        .search-container input { flex: 0.1; padding: 0 5px; font-size: 15px; border: none; outline: none; font-family: var(--font-b); }
+        .search-container button { background: linear-gradient(135deg, var(--c-gold), #B38728); border: none; width: 40px; color: var(--c-dark); font-size: 18px; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center;}
+        .search-container button:hover { filter: brightness(1.1); }
 
-        /* Premium Nav Links Layout */
-        .nav-links { display: flex; align-items: center; }
-        .nav-links a { color: #fff; text-decoration: none; margin-left: 25px; font-size: 15px; font-weight: 500; transition: color 0.3s; display: flex; align-items: center; gap: 8px; position: relative; }
-        .nav-links a:hover { color: #febd69; }
-        .nav-links a i { font-size: 17px; color: #febd69; }
+        /* --- PREMIUM NAVIGATION --- */
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-links a { color: #f8fafc; text-decoration: none; font-size: 14px; font-weight: 600; transition: var(--transition); display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+        .nav-links a i { font-size: 20px; color: var(--c-gold); transition: var(--transition); }
+        .nav-links a:hover { color: var(--c-gold); }
+        .nav-links a:hover i { transform: translateY(-3px); }
+        
+        .cart-icon { position: relative; }
+        .cart-count { background-color: var(--c-gold); color: var(--c-dark); font-size: 10px; font-weight: 900; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; position: absolute; top: -8px; right: -10px; border: 2px solid var(--c-dark); }
 
-        /* Cart Icon & Badge */
-        .cart-count { background-color: #f3a847; color: #131921; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 50%; position: absolute; top: -10px; right: -12px; }
+        /* --- CATEGORY SHOWCASE --- */
+        .category-bar { background: #fff; padding: 20px 40px; display: flex; justify-content: center; gap: 40px; border-bottom: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .cat-item { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); text-decoration: none; color: var(--c-text); }
+        .cat-icon { width: 60px; height: 60px; border-radius: 50%; background: #f8fafc; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--c-indigo); transition: var(--transition); border: 1px solid #e2e8f0; }
+        .cat-item:hover .cat-icon { background: var(--c-gold); color: #fff; border-color: var(--c-gold); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+        .cat-item span { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
 
-        /* Hero Section */
+        /* --- CINEMATIC HERO SECTION (YOUR ORIGINAL IMAGE LINKED) --- */
         .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('images/logo.png') center/cover no-repeat;
-            background-color: #131921;
-            height: 500px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: #ffffff;
-            padding: 20px;
+            /* Using your images/logo.png as requested */
+            background: linear-gradient(to right, rgba(11, 17, 32, 0.9) 0%, rgba(11, 17, 32, 0.4) 100%), url('images/logo.png') center/cover no-repeat;
+            background-color: var(--c-dark); /* Fallback color */
+            height: 80vh; min-height: 500px;
+            display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+            padding: 0 10%; position: relative; overflow: hidden;
         }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, transparent 0%, var(--c-dark) 100%); opacity: 0.5; }
+        
+        .hero-content { position: relative; z-index: 10; max-width: 600px; }
+        .hero h1 { font-family: var(--font-h); font-size: 64px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; color: #fff; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .hero h1 span { background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 50%, #B38728 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 18px; color: #cbd5e1; margin-bottom: 40px; font-weight: 500; line-height: 1.6; }
+        
+        .btn-premium { background: linear-gradient(135deg, var(--c-gold), #B38728); color: var(--c-dark); padding: 16px 40px; border: none; border-radius: 8px; font-weight: 800; font-size: 15px; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3); text-decoration: none;}
+        .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4); color: #000; }
 
-        /* Gold Gradient Header */
-        .hero h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 58px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.9));
-            margin-bottom: 15px;
-        }
+        /* --- PRODUCTS SECTION --- */
+        .section-container { padding: 80px 40px; max-width: 1400px; margin: 0 auto; }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
+        .section-title { font-family: var(--font-h); font-size: 32px; color: var(--c-indigo); display: flex; align-items: center; gap: 15px; }
+        .section-title i { color: var(--c-gold); font-size: 28px; }
+        .view-all { color: var(--c-gold); font-weight: 800; text-decoration: none; font-size: 14px; transition: var(--transition); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;}
+        .view-all:hover { color: var(--c-indigo); }
 
-        .hero p {
-            font-size: 20px;
-            color: #ffffff;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
-            margin-bottom: 30px;
-            font-weight: 300;
-        }
+        /* --- HIGH-END PRODUCT CARDS --- */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); transition: var(--transition); position: relative; border: 1px solid #f1f5f9; display: flex; flex-direction: column;}
+        .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: rgba(212, 175, 55, 0.3); }
+        
+        .product-image { width: 100%; height: 320px; overflow: hidden; position: relative; background: #f8fafc; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .product-card:hover .product-image img { transform: scale(1.08); }
+        
+        .wishlist-btn { position: absolute; top: 15px; right: 15px; width: 35px; height: 35px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #cbd5e1; font-size: 16px; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: none; z-index: 2;}
+        .wishlist-btn:hover { color: var(--c-crimson); transform: scale(1.1); }
+        .badge-exclusive { position: absolute; top: 15px; left: 15px; background: var(--c-dark); color: var(--c-gold); font-size: 10px; font-weight: 800; padding: 6px 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; z-index: 2; display: flex; align-items: center; gap: 5px;}
 
-        .btn-explore {
-            background-color: #D4AF37;
-            color: #000;
-            padding: 12px 35px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-        }
-        .btn-explore:hover { background-color: #FFF3B0; transform: translateY(-2px); }
+        .product-info { padding: 25px 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;}
+        .category-tag { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+        .product-title { font-family: var(--font-h); font-size: 18px; color: var(--c-indigo); margin-bottom: 10px; line-height: 1.3; }
         
-        /* Products & Deals Section */
-        .products-container, .deals-zone { padding: 40px 30px; max-width: 1200px; margin: 0 auto; text-align: center; }
-        .section-title, .highlight-text {
-            font-family: 'Cinzel', serif;
-            font-size: 28px;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #D4AF37;
-            padding-bottom: 10px;
-            text-align: center;
-            margin: 20px auto;
-            width: fit-content;
-        }
+        .rating { color: var(--c-gold); font-size: 12px; margin-bottom: 15px; display: flex; align-items: center; gap: 4px; }
+        .rating span { color: #94a3b8; font-family: var(--font-b); font-weight: 600; margin-left: 5px; }
+
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto;}
+        .price { font-size: 22px; font-weight: 800; color: var(--c-dark); }
+        .price strike { font-size: 14px; color: #94a3b8; font-weight: 600; margin-left: 8px; }
         
-        .product-grid, .deals-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-        .product-card, .deal-item { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s; width: 280px; }
-        .product-card:hover, .deal-item:hover { transform: translateY(-5px); }
-        .product-card h3, .deal-item h3 { font-size: 20px; margin-bottom: 10px; }
-        .product-card p, .deal-item p { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .btn-cart { background: var(--c-indigo); color: #fff; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; transition: var(--transition); font-size: 16px; }
+        .btn-cart:hover { background: var(--c-gold); color: var(--c-dark); transform: rotate(-10deg); }
+
+        /* --- PRESERVED FOOTER --- */
+        footer { background-color: var(--c-dark); color: #eaeded; font-size: 14px; margin-top: 50px; border-top: 4px solid var(--c-gold); }
+        .footer-content { max-width: 1400px; margin: 0 auto; padding: 60px 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .footer-section { flex: 1; min-width: 250px; }
+        .footer-section h4 { color: var(--c-gold); margin-bottom: 20px; font-size: 18px; font-family: var(--font-h); letter-spacing: 1px; display: flex; align-items: center; gap: 10px;}
         
-        .btn-buy, .deal-link { display: inline-block; background-color: #131921; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 14px; transition: background 0.3s; cursor: pointer; border: none; }
-        .btn-buy:hover, .deal-link:hover { background-color: #232f3e; }
+        .footer-links a { display: flex; align-items: center; gap: 8px; color: #94a3b8; text-decoration: none; margin-bottom: 12px; transition: var(--transition); font-weight: 600; }
+        .footer-links a i { font-size: 12px; color: var(--c-gold); opacity: 0; transition: var(--transition); transform: translateX(-10px); }
+        .footer-links a:hover { color: #fff; transform: translateX(5px); }
+        .footer-links a:hover i { opacity: 1; transform: translateX(0); }
         
-        /* Footer Styling */
-        footer { background-color: #232f3e; color: #eaeded; font-size: 14px; margin-top: 50px; }
-        .footer-content { max-width: 1200px; margin: 0 auto; padding: 40px 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-        .footer-section { flex: 1; min-width: 200px; }
-        .footer-section h4 { color: #fff; margin-bottom: 15px; font-size: 16px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
-        
-        .footer-links a { display: block; color: #ccc; text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
-        .footer-links a:hover { color: #febd69; text-decoration: underline; }
-        
-        /* Real Media Badge Icons Layout */
-        .social-icons { display: flex; gap: 15px; margin-top: 12px; }
+        .social-icons { display: flex; gap: 15px; margin-top: 15px; }
         .social-icons a { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff !important; font-size: 18px; text-decoration: none; transition: transform 0.3s ease, filter 0.3s ease; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
-        
-        /* Official Brand Colors */
         .social-icons a.fb { background-color: #1877F2; } 
         .social-icons a.ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); } 
-        .social-icons a.tw { background-color: #000000; padding: 10px; } /* Clean Black for X */
+        .social-icons a.tw { background-color: #111; border: 1px solid #333; padding: 10px; } 
         .social-icons a.tw svg { width: 16px; height: 16px; fill: #ffffff; vertical-align: middle; }
+        .social-icons a:hover { transform: translateY(-5px) scale(1.1); filter: brightness(1.2); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4); }
         
-        .social-icons a:hover { transform: scale(1.15); filter: brightness(1.2); }
-        
-        .footer-bottom { background-color: #131a22; text-align: center; padding: 20px; font-size: 12px; border-top: 1px solid #3a4553; color: #999; }
+        .footer-bottom { background-color: #050811; text-align: center; padding: 25px; font-size: 13px; color: #64748b; font-weight: 600; letter-spacing: 1px;}
     </style>
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="nav-container" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
-            <div class="logo">
-                <img src="images/mainlogo.PNG" alt="Ilavarta Logo" style="height: 50px; vertical-align: middle;">
-                <span>ILAVARTA</span>
-            </div>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/mainlogo.PNG" alt="ILAVARTA" onerror="this.src='https://via.placeholder.com/45/D4AF37/0B1120?text=IL'">
+            <span>ILAVARTA</span>
+        </a>
 
-            <!-- Balanced Search Bar (Long White Box, Compact Button) -->
-            <div class="search-container">
-                <input type="text" placeholder="Search for artifacts, brands, etc.">
-                <button type="submit" title="Search"><i class="fas fa-search"></i></button>
-            </div>
-
-            <!-- Premium Navigation Layout -->
-            <nav class="nav-links">
-                <a href="index.html"><i class="fas fa-house"></i> Home</a>
-                <a href="collections.html"><i class="fas fa-layer-group"></i> Collections</a>
-                <a href="login.html"><i class="fas fa-user"></i> Sign In</a>
-                <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a>
-            </nav>
+        <div class="search-container">
+            <select class="search-category">
+                <option>All Categories</option>
+                <option>Fashion & Apparel</option>
+                <option>Electronics & Mobiles</option>
+                <option>Home Decor & Furniture</option>
+                <option>Handicrafts & Art</option>
+                <option>Fine Jewelry</option>
+                <option>Beauty & Cosmetics</option>
+                <option>Sports & Outdoors</option>
+                <option>Books & Stationery</option>
+                <option>Automotive Accessories</option>
+                <option>Toys & Baby Care</option>
+                <option>Groceries & Gourmet</option>
+                <option>Health & Wellness</option>
+                <option>Pet Supplies</option>
+                <option>Industrial Goods</option>
+                <option>Musical Instruments</option>
+            </select>
+            <input type="text" placeholder="Search brands, artifacts, or SKUs...">
+            <button type="submit" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
+
+        <nav class="nav-links">
+            <a href="collections.html"><i class="fa-solid fa-layer-group"></i> Collections</a>
+            <a href="login.html"><i class="fa-regular fa-user"></i> Sign In</a>
+            <a href="wishlist.html" class="cart-icon"><i class="fa-regular fa-heart"></i> Wishlist</a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+                <span class="cart-count">2</span>
+            </a>
+        </nav>
     </header>
 
+    <div class="category-bar">
+        <a href="collections.html" class="cat-item"><div class="cat-icon"><i class="fa-solid fa-shirt"></i></div><span>Apparel</span></a>
+        <a href="collections.html" class="cat-item"><div class="cat-icon"><i class="fa-solid fa-couch"></i></div><span>Decor</span></a>
+        <a href="collections.html" class="cat-item"><div class="cat-icon"><i class="fa-solid fa-gem"></i></div><span>Jewelry</span></a>
+        <a href="collections.html" class="cat-item"><div class="cat-icon"><i class="fa-solid fa-palette"></i></div><span>Handicrafts</span></a>
+        <a href="collections.html" class="cat-item"><div class="cat-icon"><i class="fa-solid fa-gift"></i></div><span>Gifting</span></a>
+        <a href="collections.html" class="cat-item"><div class="cat-icon"><i class="fa-solid fa-tags"></i></div><span style="color:var(--c-crimson);">Offers</span></a>
+    </div>
+
     <section class="hero">
-        <h1>Welcome to Ilavarta</h1>
-        <p>Premium handcrafted treasures from the heart of tradition.</p>
-        <button class="btn-explore" onclick="window.location.href='collections.html'">Explore Now</button>
+        <div class="hero-content">
+            <h1>Heritage <span>Redefined.</span></h1>
+            <p>Discover the finest collection of premium handcrafted treasures, globally sourced and curated for the modern connoisseur.</p>
+            <a href="collections.html" class="btn-premium"><i class="fa-solid fa-compass"></i> Explore Collection</a>
+        </div>
     </section>
    
     <main>
-        <section class="deals-zone">
-            <h2 class="highlight-text">Exclusive Deals for You</h2>
-            <div class="deals-grid">
-                <div class="deal-item">
-                    <h3>Handicraft Fest</h3>
-                    <p>ਵਧੀਆ ਹੈਂਡਮੇਡ ਚੀਜ਼ਾਂ 'ਤੇ 30% ਦੀ ਛੂਟ</p>
-                    <a href="collections.html" class="deal-link">Shop Now</a>
-                </div>
-                <div class="deal-item">
-                    <h3>Limited Edition</h3>
-                    <p>ਘਰ ਦੀ ਸਜਾਵਟ ਲਈ ਨਵੇਂ ਡਿਜ਼ਾਈਨ</p>
-                    <a href="collections.html" class="deal-link">Explore</a>
-                </div>
-                <div class="deal-item">
-                    <h3>Best Sellers</h3>
-                    <p>ਸਭ ਤੋਂ ਵੱਧ ਪਸੰਦ ਕੀਤੇ ਗਏ ਆਰਟਵਰਕ</p>
-                    <a href="collections.html" class="deal-link">View All</a>
-                </div>
+        <section class="section-container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-fire-flame-curved"></i> Trending Masterpieces</h2>
+                <a href="collections.html" class="view-all"><i class="fa-solid fa-list-ul"></i> View Full Catalog</a>
             </div>
-        </section>
-
-        <section class="products-container">
-            <h2 class="section-title">Traditional Handicrafts</h2>
+            
             <div class="product-grid">
                 
-                <!-- 1. Phulkari Dupatta Card -->
                 <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=400" alt="Phulkari" style="width:100%; height:200px; object-fit:cover; border-radius:5px; margin-bottom:15px;">
-                    <h3>Phulkari Dupatta</h3>
-                    <p>Authentic hand-embroidered elegance.</p>
-                    <button class="btn-buy" onclick="window.location.href='collections.html'">Shop Now</button>
+                    <div class="badge-exclusive"><i class="fa-solid fa-crown"></i> Bestseller</div>
+                    <button class="wishlist-btn"><i class="fa-solid fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=600" alt="Phulkari">
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <span class="category-tag"><i class="fa-solid fa-medal"></i> Heritage Textiles</span>
+                            <h3 class="product-title">Royal Bagh Phulkari Dupatta</h3>
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                <span>(124)</span>
+                            </div>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹4,500 <strike>₹6,000</strike></div>
+                            <button class="btn-cart" title="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- 2. Terracotta Pottery Card -->
                 <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=400" alt="Pottery" style="width:100%; height:200px; object-fit:cover; border-radius:5px; margin-bottom:15px;">
-                    <h3>Terracotta Pottery</h3>
-                    <p>Exquisite handcrafted clay art.</p>
-                    <button class="btn-buy" onclick="window.location.href='collections.html'">Shop Now</button>
+                    <button class="wishlist-btn"><i class="fa-solid fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=600" alt="Pottery">
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <span class="category-tag"><i class="fa-solid fa-house-chimney"></i> Home Decor</span>
+                            <h3 class="product-title">Handpainted Terracotta Vase</h3>
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <span>(89)</span>
+                            </div>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹1,250 <strike>₹1,800</strike></div>
+                            <button class="btn-cart" title="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- 3. Wooden Carving Card -->
                 <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?q=80&w=400" alt="Wooden Carving" style="width:100%; height:200px; object-fit:cover; border-radius:5px; margin-bottom:15px;">
-                    <h3>Wooden Carvings</h3>
-                    <p>Traditional artistic home decor.</p>
-                    <button class="btn-buy" onclick="window.location.href='collections.html'">Shop Now</button>
+                    <div class="badge-exclusive" style="background:var(--c-crimson); color:white;"><i class="fa-solid fa-stopwatch"></i> Limited</div>
+                    <button class="wishlist-btn"><i class="fa-solid fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?q=80&w=600" alt="Wood Carving">
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <span class="category-tag"><i class="fa-solid fa-hammer"></i> Artisanal Carvings</span>
+                            <h3 class="product-title">Vintage Walnut Wood Panel</h3>
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                                <span>(45)</span>
+                            </div>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹8,999</div>
+                            <button class="btn-cart" title="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <button class="wishlist-btn"><i class="fa-solid fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1599643478524-fb524a08c028?q=80&w=600" alt="Jewelry">
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <span class="category-tag"><i class="fa-solid fa-ring"></i> Fine Jewelry</span>
+                            <h3 class="product-title">Kundan Gold-Plated Necklace Set</h3>
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <span>(210)</span>
+                            </div>
+                        </div>
+                        <div class="price-row">
+                            <div class="price">₹12,500 <strike>₹15,000</strike></div>
+                            <button class="btn-cart" title="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -231,29 +312,38 @@
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-section">
-                <h4>ILAVARTA</h4>
-                <p style="color: #aaa; font-size: 14px; line-height: 1.8;">
+                <h4><i class="fa-solid fa-shield-halved" style="color:var(--c-gold); font-size: 20px;"></i> <span style="font-family: var(--font-h); font-weight:900; letter-spacing: 2px;">ILAVARTA</span></h4>
+                <p style="color: #94a3b8; font-size: 14px; line-height: 1.8;">
                     Preserving the rich heritage<br>
                     and traditional handcrafted<br>
-                    treasures of Punjab.
+                    treasures for the modern world.
                 </p>
             </div>
 
             <div class="footer-section">
-                <h4>Quick Links</h4>
+                <h4><i class="fa-solid fa-headset" style="color:var(--c-gold);"></i> Customer Support</h4>
                 <div class="footer-links">
-                    <a href="about.html">About Us</a>
-                    <a href="contact.html">Contact Us</a>
-                    <a href="collections.html">Shop Collections</a>
+                    <a href="about.html"><i class="fa-solid fa-caret-right"></i> About The Brand</a>
+                    <a href="contact.html"><i class="fa-solid fa-caret-right"></i> Contact Support</a>
+                    <a href="login.html"><i class="fa-solid fa-caret-right"></i> Track Your Order</a>
+                    <a href="policies.html"><i class="fa-solid fa-caret-right"></i> Return Policy</a>
                 </div>
             </div>
 
             <div class="footer-section">
-                <h4>Follow Us</h4>
+                <h4><i class="fa-solid fa-store" style="color:var(--c-gold);"></i> Seller Hub</h4>
+                <div class="footer-links">
+                    <a href="login.html"><i class="fa-solid fa-caret-right"></i> Seller Login</a>
+                    <a href="login.html"><i class="fa-solid fa-caret-right"></i> Become a Seller</a>
+                    <a href="policies.html"><i class="fa-solid fa-caret-right"></i> Seller Policies</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4><i class="fa-solid fa-globe" style="color:var(--c-gold);"></i> Connect With Us</h4>
                 <div class="social-icons">
                     <a href="https://www.facebook.com/share/18ipri1xYg/?mibextid=wwXIfr" target="_blank" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://www.instagram.com/official_ilavarta?utm_source=qr" target="_blank" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <!-- Bulletproof Inline SVG for X (Twitter) -->
                     <a href="https://x.com/ilavarta?s=11" target="_blank" class="tw" title="Twitter (X)">
                         <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
                     </a>
@@ -262,9 +352,9 @@
         </div>
         
         <div class="footer-bottom">
-            <p>&copy; 2026 ILAVARTA. All Rights Reserved.</p>
+            <p><i class="fa-regular fa-copyright"></i> 2026 ILAVARTA GLOBAL. All Rights Reserved.</p>
         </div>
     </footer>
-    <script src="script.js"></script>
+    
 </body>
 </html>
