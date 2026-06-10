@@ -1,48 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-    <title>...</title>
-    <link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seller Dashboard - ILAVARTA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Indigo Loom Luxury Theme */
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--warm-off-white);
+            color: var(--deep-charcoal);
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ਮੁੱਖ ਡੈਸ਼ਬੋਰਡ ਕੰਟੇਨਰ */
+        .dashboard-wrapper {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* --- ਡੈਸ਼ਬੋਰਡ ਹੈਡਰ --- */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(44, 62, 110, 0.08);
+        }
+
+        .dashboard-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-indigo);
+            font-size: 36px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dashboard-header h1 i {
+            color: var(--metallic-gold);
+            font-size: 32px;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted-teal);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background-color: rgba(74, 124, 111, 0.1);
+        }
+
+        .back-link:hover {
+            background-color: var(--muted-teal);
+            color: #ffffff;
+        }
+
+        /* --- ਸੈਕਸ਼ਨ ਟਾਈਟਲ --- */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--deep-charcoal);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--muted-teal);
+        }
+
+        /* --- STATS GRID (ਪਰਫਾਰਮੈਂਸ ਕਾਰਡਸ) --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(31, 37, 33, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--metallic-gold);
+            box-shadow: 0 20px 40px rgba(201, 166, 107, 0.15);
+        }
+
+        /* ਕਾਰਡ ਦੇ ਪਿੱਛੇ ਵਾਲਾ ਹਲਕਾ ਡਿਜ਼ਾਈਨ */
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, transparent, rgba(201, 166, 107, 0.05));
+            border-radius: 50%;
+        }
+
+        .stat-icon {
+            width: 65px;
+            height: 65px;
+            background-color: rgba(44, 62, 110, 0.06);
+            color: var(--deep-indigo);
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+        }
+
+        .stat-info h3 {
+            font-size: 14px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--deep-charcoal);
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- ACTION CARDS GRID (ਮੈਨੇਜਮੈਂਟ ਲਿੰਕਸ) --- */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .action-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-card:hover {
+            background-color: var(--deep-indigo);
+            border-color: var(--deep-indigo);
+            transform: translateY(-3px);
+        }
+
+        .action-icon {
+            font-size: 36px;
+            color: var(--muted-teal);
+            transition: all 0.3s ease;
+        }
+
+        .action-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--deep-charcoal);
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover .action-icon,
+        .action-card:hover .action-text {
+            color: #ffffff;
+        }
+
+        /* ਖ਼ਾਸ ਬਟਨ (Upload New Product) ਲਈ Highlight ਲੁੱਕ */
+        .action-card.highlight {
+            background-color: var(--burnt-crimson);
+            border-color: var(--burnt-crimson);
+        }
+
+        .action-card.highlight .action-icon,
+        .action-card.highlight .action-text {
+            color: #ffffff;
+        }
+
+        .action-card.highlight:hover {
+            background-color: #82252F;
+            box-shadow: 0 10px 25px rgba(156, 47, 59, 0.3);
+        }
+    </style>
 </head>
 <body>
-    <main>
-        <h2>Seller Dashboard 🛠️</h2>
-        <hr>
+
+    <div class="dashboard-wrapper">
         
-       
-<section>
-        <h3>My Shop Stats</h3>
-        <p>Total Sales: ₹0 | Active Products: 0</p>
-        <p><strong><a href="#">View Earnings Dashboard</a></strong></p>
-    </section>
+        <div class="dashboard-header">
+            <h1><i class="fa-solid fa-shop"></i> Seller Dashboard</h1>
+            <a href="#" class="back-link"><i class="fa-solid fa-house"></i> Home Page</a>
+        </div>
 
-    <nav>
-        <ul>
-            <li><a href="upload-product.html">➕ Upload New Product</a></li>
-            <li><a href="manage-shop.html">📦 Manage Shop</a></li>
-            <li><a href="seller-story.html">📈 Sales Report</a></li>
-        </ul>
-    </nav><li><a href="upload-product.html">Upload New Product</a></li>
-                <li><a href="manage-shop.html">Manage Inventory & Orders</a></li>
+        <div class="section-title">
+            <i class="fa-solid fa-chart-simple"></i> My Shop Stats
+        </div>
+        <div class="stats-grid">
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Sales</h3>
+                    <div class="number">₹0</div>
+                </div>
+            </div>
 
-    <section>
-        <h3>Shop Management</h3>
-        <ul>
-            <li><a href="upload-product.html">Upload New Product</a></li>
-            <li><a href="manage-shop.html">Manage Inventory</a></li>
-        </ul>
-    </section>
-        <section>
-            <h3>Shop Management</h3>
-            <ul>
-    
-            </ul>
-        </section>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--muted-teal); background-color: rgba(74, 124, 111, 0.1);">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Active Products</h3>
+                    <div class="number">0</div>
+                </div>
+            </div>
 
-        <br>
-        <a href="index.html">🔙 Back to Home Page</a>
-    </main>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--metallic-gold); background-color: rgba(201, 166, 107, 0.1);">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Net Earnings</h3>
+                    <div class="number">₹0</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-sliders"></i> Shop Management
+        </div>
+        <div class="actions-grid">
+            
+            <a href="#" class="action-card highlight">
+                <i class="fa-solid fa-cloud-arrow-up action-icon"></i>
+                <span class="action-text">Upload New Product</span>
+            </a>
+
+            <a href="#" class="action-card">
+                <i class="fa-solid fa-boxes-stacked action-icon"></i>
+                <span class="action-text">Manage Inventory</span>
+            </a>
+
+            <a href="#" class="action-card">
+                <i class="fa-solid fa-chart-line action-icon"></i>
+                <span class="action-text">Earnings Dashboard</span>
+            </a>
+
+            <a href="#" class="action-card">
+                <i class="fa-solid fa-file-invoice-dollar action-icon"></i>
+                <span class="action-text">Sales Report</span>
+            </a>
+
+            <a href="#" class="action-card">
+                <i class="fa-solid fa-store action-icon"></i>
+                <span class="action-text">Store Settings</span>
+            </a>
+
+        </div>
+
+    </div>
+<script src="translator.js"></script>
 </body>
 </html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Collections - ILAVARTA</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* सिर्फ कार्ड्स (डिब्बों) को बराबर और प्रीमियम बनाने का कोड */
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .products-container h2 {
+            color: var(--deep-indigo);
+            margin-bottom: 40px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--metallic-gold);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .product-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            width: 320px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column; /* यह डिब्बे को ऊपर से नीचे सेट करता है */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* लक्ज़री एनिमेशन */
+        }
+
+        /* माउस ले जाने पर डिब्बा थोड़ा ऊपर उठेगा */
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .img-placeholder {
+            height: 220px;
+            background-color: #eaddc5;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed var(--muted-teal-sage);
+            color: var(--deep-charcoal);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .product-card h3 {
+            color: var(--deep-charcoal);
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        .product-card p {
+            color: var(--muted-teal-sage);
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            flex-grow: 1; /* यह टेक्स्ट को जगह देकर बटन को हमेशा नीचे धकेलता है */
+            font-family: inherit;
+        }
+
+        .product-card h4 {
+            color: var(--deep-indigo);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .deal-link {
+            background-color: #b33951; 
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            width: 100%;
+            display: block;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease;
+        }
+
+        .deal-link:hover {
+            background-color: #8a2a3e; 
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>ILAVARTA</span>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for artifacts, brands, etc.">
+                <button>Search</button>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="collections.html" class="active" style="color: var(--metallic-gold);">Collections</a>
+                <a href="login.html">Sign In</a>
+               <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main style="background-color: var(--warm-off-white); padding-bottom: 60px;">
+        <section class="products-container">
+            <h2>Our Premium Heritage Collections</h2>
+            
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="img-placeholder">
+                        <span>[Phulkari Image]</span>
+                    </div>
+                    <h3>Heritage Phulkari Bagh</h3>
+                    <p>Authentic handwoven silk threads from Punjab.</p>
+                    <h4>₹2,499</h4>
+                    <a href="cart.html" class="deal-link" style="text-align: center;">ADD TO CART</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="img-placeholder">
+                        <span>[Punjabi Jutti Image]</span>
+                    </div>
+                    <h3>Premium Muktsari Jutti</h3>
+                    <p>Pure leather handcrafted with golden embroidery.</p>
+                    <h4>₹1,299</h4>
+                    <a href="cart.html" class="deal-link" style="text-align: center;">ADD TO CART</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p style="font-weight: bold; text-align: center; padding: 20px;">&copy; 2026 ILAVARTA. Preserving Heritage.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

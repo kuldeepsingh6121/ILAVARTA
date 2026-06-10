@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Profile Dashboard | Indigo Loom</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           ULTRA PREMIUM CSS - INDIGO LOOM THEME
+        ========================================== */
+        :root {
+            --c-indigo: #2C3E6E;        
+            --c-teal: #4A7C6F;          
+            --c-crimson: #9C2F3B;       
+            --c-offwhite: #F5F0E8;      
+            --c-charcoal: #1F2521;      
+            --c-gold: #C9A66B;          
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow-soft: 0 4px 20px rgba(44, 62, 110, 0.05);
+            --shadow-luxury: 0 10px 40px rgba(31, 37, 33, 0.08);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            margin: 0; padding: 40px 20px;
+            background-color: #EFEBE1; /* हल्का बैकग्राउंड ताकि डैशबोर्ड उभर कर दिखे */
+            font-family: var(--font-body);
+            color: var(--c-charcoal);
+            display: flex; justify-content: center;
+        }
+
+        /* --- मुख्य डैशबोर्ड लेआउट --- */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 0;
+            width: 100%;
+            max-width: 1200px;
+            background: var(--c-offwhite);
+            border-radius: 24px;
+            box-shadow: var(--shadow-luxury);
+            overflow: hidden;
+            border: 1px solid rgba(201, 166, 107, 0.3);
+        }
+
+        /* --- साइडबार (Sidebar Navigation) --- */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.4);
+            border-right: 1px solid rgba(201, 166, 107, 0.2);
+            padding: 40px 0;
+        }
+        
+        .user-mini-profile {
+            text-align: center; margin-bottom: 40px; padding: 0 20px;
+        }
+        .user-mini-profile img {
+            width: 90px; height: 90px; border-radius: 50%;
+            border: 3px solid var(--c-gold); padding: 3px; margin-bottom: 12px;
+            background: var(--c-indigo); object-fit: cover;
+        }
+        .user-mini-profile h3 { font-family: var(--font-heading); margin: 0; font-size: 20px; color: var(--c-indigo); }
+        .user-mini-profile p { margin: 4px 0 0 0; font-size: 13px; color: var(--c-teal); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        .nav-menu { list-style: none; padding: 0; margin: 0; }
+        .nav-item {
+            padding: 16px 32px;
+            display: flex; align-items: center; gap: 16px;
+            cursor: pointer; font-weight: 600; color: rgba(31, 37, 33, 0.6);
+            transition: var(--transition-smooth);
+            border-left: 4px solid transparent;
+        }
+        .nav-item svg { width: 20px; height: 20px; transition: var(--transition-smooth); }
+        
+        .nav-item:hover { background: rgba(201, 166, 107, 0.1); color: var(--c-indigo); }
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--c-indigo);
+            border-left-color: var(--c-gold);
+            box-shadow: var(--shadow-soft);
+        }
+        .nav-item.active svg { color: var(--c-gold); }
+
+        /* --- मेन कंटेंट एरिया --- */
+        .main-content { padding: 48px; background: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(201,166,107,0.1)"/></svg>'); }
+        
+        .tab-section { display: none; animation: fadeIn 0.5s ease; }
+        .tab-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sect-header { border-bottom: 1px solid rgba(201, 166, 107, 0.3); padding-bottom: 24px; margin-bottom: 32px; }
+        .sect-header h2 { font-family: var(--font-heading); font-size: 32px; color: var(--c-indigo); margin: 0 0 8px 0; }
+        .sect-header p { color: rgba(31, 37, 33, 0.6); margin: 0; font-size: 15px; }
+
+        /* --- इनपुट फील्ड्स --- */
+        .form-row { display: flex; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+        .form-group { position: relative; flex: 1; min-width: 250px; }
+        .floating-input {
+            width: 100%; padding: 18px 20px 14px; font-size: 15px; font-family: var(--font-body);
+            color: var(--c-charcoal); background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(44, 62, 110, 0.1); border-radius: 12px; outline: none;
+            transition: var(--transition-smooth); box-sizing: border-box;
+        }
+        .floating-label {
+            position: absolute; top: 18px; left: 20px; font-size: 15px; color: rgba(31, 37, 33, 0.5);
+            pointer-events: none; transition: var(--transition-smooth); font-weight: 500;
+        }
+        .floating-input:focus, .floating-input:not(:placeholder-shown) { border-color: var(--c-gold); background: #ffffff; }
+        .floating-input:focus ~ .floating-label, .floating-input:not(:placeholder-shown) ~ .floating-label {
+            top: 6px; font-size: 11px; color: var(--c-indigo); font-weight: 700; text-transform: uppercase;
+        }
+        select.floating-input { appearance: none; cursor: pointer; }
+
+        /* --- बटन्स --- */
+        .btn-royal {
+            background: var(--c-indigo); color: var(--c-offwhite); padding: 16px 32px;
+            font-size: 16px; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; transition: var(--transition-smooth);
+        }
+        .btn-royal:hover { background: var(--c-charcoal); box-shadow: 0 8px 20px rgba(201, 166, 107, 0.4); color: var(--c-gold); }
+
+        /* --- टॉगल स्विच (Notifications & Security) --- */
+        .toggle-card {
+            background: #fff; border: 1px solid rgba(44, 62, 110, 0.1); border-radius: 16px;
+            padding: 24px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+            transition: var(--transition-smooth);
+        }
+        .toggle-card:hover { border-color: var(--c-gold); box-shadow: var(--shadow-soft); transform: translateY(-2px); }
+        .switch { position: relative; display: inline-block; width: 56px; height: 30px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--c-teal); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        /* Danger Zone */
+        .danger-zone { border: 2px dashed rgba(156, 47, 59, 0.3); background: rgba(156, 47, 59, 0.03); border-radius: 16px; padding: 32px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <div class="sidebar">
+            <div class="user-mini-profile">
+                <img src="https://ui-avatars.com/api/?name=Navjot+Singh&background=2C3E6E&color=F5F0E8&size=150" alt="Profile">
+                <h3>Navjot Singh</h3>
+                <p>Premium Member</p>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item active" onclick="openTab('tab-personal', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Personal Info
+                </li>
+                <li class="nav-item" onclick="openTab('tab-security', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Login & Security
+                </li>
+                <li class="nav-item" onclick="openTab('tab-language', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    Language & Region
+                </li>
+                <li class="nav-item" onclick="openTab('tab-notifications', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    Notifications
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+
+            <div id="tab-personal" class="tab-section active">
+                <div class="sect-header">
+                    <h2>Personal Information</h2>
+                    <p>Update your account profile details and contact information.</p>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" class="floating-input" placeholder=" " value="Navjot Singh">
+                        <label class="floating-label">Full Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="floating-input" placeholder=" " value="navjot_singh">
+                        <label class="floating-label">Username</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="email" class="floating-input" placeholder=" " value="navjot@example.com">
+                        <label class="floating-label">Email Address</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="floating-input" placeholder=" " value="+91 98765 43210">
+                        <label class="floating-label">Phone Number</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 100%;">
+                        <textarea class="floating-input" placeholder=" " style="min-height: 120px; resize: vertical;"></textarea>
+                        <label class="floating-label">Short Bio (Tell us about yourself)</label>
+                    </div>
+                </div>
+
+                <button class="btn-royal">Save Personal Info</button>
+            </div>
+
+            <div id="tab-security" class="tab-section">
+                <div class="sect-header">
+                    <h2>Login & Security</h2>
+                    <p>Manage your password and advanced account protection.</p>
+                </div>
+
+                <h3 style="color: var(--c-charcoal); font-family: var(--font-heading);">Change Password</h3>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 100%;">
+                        <input type="password" class="floating-input" placeholder=" ">
+                        <label class="floating-label">Current Password</label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="password" class="floating-input" placeholder=" ">
+                        <label class="floating-label">New Password</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="floating-input" placeholder=" ">
+                        <label class="floating-label">Confirm New Password</label>
+                    </div>
+                </div>
+                <button class="btn-royal" style="margin-bottom: 40px;">Update Password</button>
+
+                <h3 style="color: var(--c-charcoal); font-family: var(--font-heading);">Advanced Protection</h3>
+                <div class="toggle-card">
+                    <div>
+                        <h4 style="margin: 0 0 4px 0; font-size: 16px;">Two-Factor Authentication (2FA)</h4>
+                        <p style="margin: 0; color: #666; font-size: 13px;">Require an extra security code to log in.</p>
+                    </div>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="danger-zone">
+                    <h3 style="color: var(--c-crimson); margin-top: 0;">Danger Zone</h3>
+                    <p style="color: #666;">Permanently delete your account. This cannot be undone.</p>
+                    <button style="background: transparent; color: var(--c-crimson); border: 2px solid var(--c-crimson); padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer;">Delete Account</button>
+                </div>
+            </div>
+
+            <div id="tab-language" class="tab-section">
+                <div class="sect-header">
+                    <h2>Language & Region</h2>
+                    <p>Customize your language, currency, and regional preferences.</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <select class="floating-input">
+                            <option value="" disabled>Select Language</option>
+                            <option value="hi">Hindi (हिंदी)</option>
+                            <option value="en" selected>English</option>
+                            <option value="bn">Bengali (বাংলা)</option>
+                            <option value="mr">Marathi (मराठी)</option>
+                            <option value="te">Telugu (తెలుగు)</option>
+                            <option value="ta">Tamil (தமிழ்)</option>
+                            <option value="ur">Urdu (اردو)</option>
+                            <option value="gu">Gujarati (ગુજરાતી)</option>
+                            <option value="es">Spanish (Español)</option>
+                            <option value="fr">French (Français)</option>
+                            <option value="de">German (Deutsch)</option>
+                            </select>
+                        <label class="floating-label">Preferred Language</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <select class="floating-input">
+                            <option value="" disabled>Select Currency</option>
+                            <option value="INR" selected>INR (₹) - Indian Rupee</option>
+                            <option value="USD">USD ($) - US Dollar</option>
+                            <option value="EUR">EUR (€) - Euro</option>
+                            <option value="GBP">GBP (£) - British Pound</option>
+                            <option value="AUD">AUD (A$) - Australian Dollar</option>
+                            <option value="CAD">CAD (C$) - Canadian Dollar</option>
+                            <option value="AED">AED (د.إ) - UAE Dirham</option>
+                            <option value="SAR">SAR (﷼) - Saudi Riyal</option>
+                        </select>
+                        <label class="floating-label">Preferred Currency</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 100%;">
+                        <select class="floating-input">
+                            <option value="Asia/Kolkata" selected>(GMT+05:30) Chennai, Kolkata, Mumbai, New Delhi</option>
+                            <option value="America/New_York">(GMT-05:00) Eastern Time (US & Canada)</option>
+                            <option value="Europe/London">(GMT+00:00) London, Edinburgh, Lisbon</option>
+                            <option value="Asia/Dubai">(GMT+04:00) Abu Dhabi, Muscat, Dubai</option>
+                        </select>
+                        <label class="floating-label">Timezone</label>
+                    </div>
+                </div>
+
+                <button class="btn-royal">Save Preferences</button>
+            </div>
+
+            <div id="tab-notifications" class="tab-section">
+                <div class="sect-header">
+                    <h2>Notification Preferences</h2>
+                    <p>Control what emails and alerts you want to receive.</p>
+                </div>
+
+                <h3 style="color: var(--c-charcoal); font-family: var(--font-heading); margin-bottom: 20px;">Email Notifications</h3>
+                
+                <div class="toggle-card">
+                    <div>
+                        <h4 style="margin: 0 0 4px 0; font-size: 16px;">News & Updates</h4>
+                        <p style="margin: 0; color: #666; font-size: 13px;">Get the latest news, updates, and offers from Indigo Loom.</p>
+                    </div>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-card">
+                    <div>
+                        <h4 style="margin: 0 0 4px 0; font-size: 16px;">Account Activity</h4>
+                        <p style="margin: 0; color: #666; font-size: 13px;">Receive alerts when someone logs into your account.</p>
+                    </div>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <h3 style="color: var(--c-charcoal); font-family: var(--font-heading); margin-top: 40px; margin-bottom: 20px;">Push Notifications</h3>
+
+                <div class="toggle-card">
+                    <div>
+                        <h4 style="margin: 0 0 4px 0; font-size: 16px;">New Messages & Comments</h4>
+                        <p style="margin: 0; color: #666; font-size: 13px;">Get a ping on your device when someone interacts with your posts.</p>
+                    </div>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+
+                <button class="btn-royal" style="margin-top: 20px;">Save Notification Settings</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId, element) {
+            // 1. सभी टैब्स को छिपाएं
+            let tabs = document.querySelectorAll('.tab-section');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // 2. साइडबार के सभी आइटम्स से 'active' क्लास हटाएं
+            let navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // 3. जिस टैब पर क्लिक किया है, उसे दिखाएं
+            document.getElementById(tabId).classList.add('active');
+
+            // 4. जिस मेनू आइटम पर क्लिक किया है, उसे हाईलाइट करें
+            element.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

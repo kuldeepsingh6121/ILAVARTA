@@ -1,13 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
-    <title>Wishlist - ILAVARTA</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wishlist - ILAVARTA</title>
+    
+    <link href="https://fonts.googleapis.com/css2 family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Indigo Loom Luxury Brand Palette */
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--warm-off-white);
+            color: var(--deep-charcoal);
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ਮੁੱਖ ਵਿਸ਼ਲਿਸਟ ਕੰਟੇਨਰ */
+        .wishlist-wrapper {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* --- 1. PREMIUM PAGE HEADER --- */
+        .wishlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(44, 62, 110, 0.08);
+        }
+
+        .wishlist-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-indigo);
+            font-size: 36px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wishlist-header h1 i {
+            color: var(--burnt-crimson); /* ਚਮਕਦਾ ਹੋਇਆ ਲਾਲ ਦਿਲ */
+        }
+
+        /* ਸ਼ੇਅਰ ਅਤੇ ਬੈਕ ਬਟਨ ਦਾ ਗਰੁੱਪ */
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted-teal);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1.5px solid #E2E8F0;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action:hover {
+            border-color: var(--deep-indigo);
+            color: var(--deep-indigo);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 62, 110, 0.05);
+        }
+
+        /* --- 2. GRID SYSTEM (ਪ੍ਰੋਡਕਟ ਕਾਰਡਸ) --- */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* ਅਲਟਰਾ ਪ੍ਰੀਮੀਅਮ ਪ੍ਰੋਡਕਟ ਕਾਰਡ */
+        .wishlist-item {
+            background-color: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(201, 166, 107, 0.15);
+            box-shadow: 0 10px 25px rgba(31, 37, 33, 0.03);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .wishlist-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--metallic-gold);
+            box-shadow: 0 20px 40px rgba(201, 166, 107, 0.12);
+        }
+
+        /* ਹਟਾਉਣ ਵਾਲਾ ਕਰੌਸ ਬਟਨ (Top Right Close) */
+        .remove-item-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 32px;
+            height: 32px;
+            background-color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            color: #94A3B8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+            z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        .remove-item-btn:hover {
+            background-color: var(--burnt-crimson);
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        /* ਇੰਟਰਨੈਸ਼ਨਲ ਲਾਈਵ ਸਟੇਟਸ ਬੈਜ (FOMO Tag) */
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 6px;
+            z-index: 10;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        .status-badge.low-stock {
+            background-color: var(--burnt-crimson);
+            color: #ffffff;
+        }
+
+        .status-badge.price-drop {
+            background-color: #10B981; /* Premium Emerald Green */
+            color: #ffffff;
+        }
+
+        /* ਪ੍ਰੋਡਕਟ ਫੋਟੋ ਏਰੀਆ */
+        .item-image-holder {
+            height: 240px;
+            background-color: #F8FAFC;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--metallic-gold);
+            font-size: 48px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        /* ਕਾਰਡ ਡਿਟੇਲਸ */
+        .item-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--deep-indigo);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        /* ਪ੍ਰਾਈਸ ਸੈਕਸ਼ਨ (Discounted Style) */
+        .item-price-box {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .current-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--deep-charcoal);
+        }
+
+        .old-price {
+            font-size: 14px;
+            color: #94A3B8;
+            text-decoration: line-through;
+        }
+
+        /* ਲਾਈਵ ਸਟਾਕ ਅਲਰਟ ਟੈਕਸਟ */
+        .stock-alert-text {
+            font-size: 12px;
+            color: var(--burnt-crimson);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- DIRECT MOVE TO CART BUTTON --- */
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--deep-indigo);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: auto; /* ਬਟਨ ਨੂੰ ਹਮੇਸ਼ਾ ਕਾਰਡ ਦੇ ਹੇਠਾਂ ਰੱਖਣ ਲਈ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--burnt-crimson);
+            box-shadow: 0 8px 20px rgba(156, 47, 59, 0.2);
+        }
+    </style>
 </head>
 <body>
-    <h2>Wishlist</h2>
-    <p>Your saved items will appear here.</p>
-    <a href="profile.html">🔙 Back to My Account</a>
+
+    <div class="wishlist-wrapper">
+        
+        <div class="wishlist-header">
+            <h1><i class="fa-solid fa-heart"></i> Luxury Wishlist</h1>
+            <div class="header-actions">
+                <button class="btn-action"><i class="fa-solid fa-share-nodes"></i> Share Wishlist</button>
+                <a href="#" class="btn-action"><i class="fa-solid fa-house"></i> Home</a>
+            </div>
+        </div>
+
+        <div class="wishlist-grid">
+            
+            <div class="wishlist-item">
+                <button class="remove-item-btn"><i class="fa-solid fa-xmark"></i></button>
+                
+                <div class="status-badge price-drop">
+                    <i class="fa-solid fa-arrow-trend-down"></i> Price Dropped
+                </div>
+
+                <div class="item-image-holder">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+
+                <div class="item-details">
+                    <h3>Heritage Phulkari Bagh (Silk Thread)</h3>
+                    <div class="item-price-box">
+                        <span class="current-price">₹1,500</span>
+                        <span class="old-price">₹2,499</span>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fa-solid fa-bag-shopping"></i> Move To Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="wishlist-item">
+                <button class="remove-item-btn"><i class="fa-solid fa-xmark"></i></button>
+                
+                <div class="status-badge low-stock">
+                    <i class="fa-solid fa-fire-flame-curved"></i> Selling Fast
+                </div>
+
+                <div class="item-image-holder">
+                    <i class="fa-solid fa-shoe-prints"></i>
+                </div>
+
+                <div class="item-details">
+                    <h3>Premium Muktsari Jutti (Pure Leather)</h3>
+                    <div class="item-price-box">
+                        <span class="current-price">₹1,299</span>
+                    </div>
+                    <div class="stock-alert-text">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Only 2 left in stock!
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fa-solid fa-bag-shopping"></i> Move To Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="wishlist-item">
+                <button class="remove-item-btn"><i class="fa-solid fa-xmark"></i></button>
+
+                <div class="item-image-holder">
+                    <i class="fa-solid fa-sheet-plastic"></i>
+                </div>
+
+                <div class="item-details">
+                    <h3>Handcrafted Amritsari Phulkari Dupatta</h3>
+                    <div class="item-price-box">
+                        <span class="current-price">₹1,850</span>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fa-solid fa-bag-shopping"></i> Move To Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+<script src="translator.js"></script>
 </body>
 </html>

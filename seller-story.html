@@ -1,30 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-    <title>...</title>
-    <link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ILAVARTA</title>
+    <title>Meet the Artisan - ILAVARTA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Indigo Loom 100% Matching Theme Variables */
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--warm-off-white);
+            color: var(--deep-charcoal);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ਮੁੱਖ ਕੰਟੇਨਰ (ਨਾ ਬਹੁਤਾ ਵੱਡਾ, ਨਾ ਬਹੁਤਾ ਛੋਟਾ - ਬਿਲਕੁਲ ਸਹੀ ਸਾਈਜ਼) */
+        .story-container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* ਬੈਕ ਲਿੰਕ */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--muted-teal);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--deep-indigo);
+        }
+
+        /* --- ARTISAN PROFILE CARD (ਕਾਰੀਗਰ ਦਾ ਮੁੱਖ ਕਾਰਡ) --- */
+        .artisan-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 15px 35px rgba(31, 37, 33, 0.05);
+            border: 1px solid rgba(201, 166, 107, 0.2);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ਫੋਟੋ ਦੀ ਜਗ੍ਹਾ (Avatar Placeholder) */
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            background-color: rgba(44, 62, 110, 0.08);
+            border: 2px dashed var(--metallic-gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: var(--deep-indigo);
+            flex-shrink: 0;
+        }
+
+        .artisan-info {
+            flex: 1;
+        }
+
+        .artisan-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--deep-indigo);
+            margin-bottom: 5px;
+        }
+
+        .artisan-info p {
+            color: var(--muted-teal);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Follow ਬਟਨ */
+        .follow-btn {
+            padding: 12px 24px;
+            background-color: var(--burnt-crimson);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .follow-btn:hover {
+            background-color: #82252F;
+            box-shadow: 0 8px 20px rgba(156, 47, 59, 0.2);
+        }
+
+        /* --- THE CRAFT SECTION (ਕੰਮ ਦਾ ਤਰੀਕਾ) --- */
+        .craft-section {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 4px solid var(--metallic-gold);
+            box-shadow: 0 10px 20px rgba(31, 37, 33, 0.03);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--deep-indigo);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--metallic-gold);
+            font-size: 20px;
+        }
+
+        .craft-section p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* --- GALLERY SECTION (ਵਰਕਸ਼ਾਪ ਦੀਆਂ ਫੋਟੋਆਂ) --- */
+        .gallery-section {
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background-color: #f8fafc;
+            height: 160px;
+            border-radius: 10px;
+            border: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            background-color: rgba(201, 166, 107, 0.1);
+            border-color: var(--metallic-gold);
+            color: var(--metallic-gold);
+            transform: scale(1.02);
+        }
+
+    </style>
 </head>
 <body>
-    <main>
-    <h2>Meet the Artisan: Harpreet Singh</h2>
-    <img src="artisan.jpg" alt="Artisan at work" width="300">
-    
-    <section>
-        <h3>How it's made?</h3>
-        <p>This Phulkari takes 15 days of dedicated handwork to complete...</p>
-    </section>
 
-    <section>
-        <h3>Our Workshop</h3>
-        <p>Gallery: [attachment_0](attachment)</p>
-        <button type="button">Follow Seller</button>
-    </section>
+    <div class="story-container">
+        
+        <a href="#" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Product</a>
 
-    <br>
-    <a href="index.html">🔙 Back to Home Page</a>
-</main>
+        <div class="artisan-card">
+            <div class="avatar-box">
+                <i class="fa-solid fa-user-tie"></i> </div>
+            <div class="artisan-info">
+                <h1>Harpreet Singh</h1>
+                <p>Master Phulkari Artisan</p>
+            </div>
+            <button class="follow-btn">
+                <i class="fa-solid fa-user-plus"></i> Follow Seller
+            </button>
+        </div>
+
+        <div class="craft-section">
+            <div class="section-title">
+                <i class="fa-solid fa-hands-holding-circle"></i> How it's made?
+            </div>
+            <p>
+                "Every thread tells a story. This authentic Phulkari takes 15 days of dedicated handwork to complete, using traditional techniques passed down through generations in Punjab."
+            </p>
+        </div>
+
+        <div class="gallery-section">
+            <div class="section-title">
+                <i class="fa-solid fa-camera-retro"></i> Our Workshop
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+                <div class="gallery-item">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+                <div class="gallery-item">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+<script src="translator.js"></script>
 </body>
 </html>

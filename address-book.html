@@ -1,13 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Address Book - ILAVARTA</title>
-    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Indigo Loom ਕਲਰ ਪੈਲੇਟ ਸੈਟਿੰਗਜ਼ */
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ਪੂਰੇ ਪੇਜ ਦਾ ਬੈਕਗ੍ਰਾਊਂਡ (Warm Off-White) */
+        body {
+            background-color: var(--warm-off-white);
+            font-family: 'Inter', sans-serif;
+            color: var(--deep-charcoal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* ਮੁੱਖ ਐਡਰੈੱਸ ਬੁੱਕ ਕੰਟੇਨਰ */
+        .address-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(31, 37, 33, 0.06);
+            border: 1px solid rgba(201, 166, 107, 0.25);
+        }
+
+        /* ਮੁੱਖ ਹੈਡਿੰਗ (Playfair Font + Deep Indigo) */
+        .address-container h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-indigo);
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        /* ਸਬ-ਟੈਕਸਟ */
+        .address-container .subtitle {
+            color: var(--muted-teal);
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* ਐਡਰੈੱਸ ਦਿਖਾਉਣ ਵਾਲਾ ਕਾਰਡ */
+        .address-card {
+            background-color: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        /* ਜਦੋਂ ਯੂਜ਼ਰ ਐਡਰੈੱਸ ਕਾਰਡ ਉੱਤੇ ਮਾਊਸ ਲੈ ਕੇ ਜਾਵੇਗਾ (Premium Hover Effect) */
+        .address-card:hover {
+            border-color: var(--metallic-gold);
+            box-shadow: 0 8px 20px rgba(201, 166, 107, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ਐਡਰੈੱਸ ਦੇ ਅੰਦਰ ਲਿਖੇ ਨਾਮ ਅਤੇ ਪਤੇ ਦੀ ਸਟਾਈਲਿੰਗ */
+        .address-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--deep-indigo);
+            margin-bottom: 6px;
+        }
+
+        .address-details p {
+            font-size: 14px;
+            color: #555555;
+            line-height: 1.5;
+        }
+
+        /* Edit ਅਤੇ Remove ਬਟਨਾਂ ਦੀ ਸਟਾਈਲਿੰਗ */
+        .address-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-link {
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease;
+        }
+
+        .action-link.edit {
+            color: var(--muted-teal);
+        }
+
+        .action-link.edit:hover {
+            color: var(--deep-indigo);
+        }
+
+        .action-link.remove {
+            color: var(--burnt-crimson);
+        }
+
+        .action-link.remove:hover {
+            color: #82252F;
+        }
+
+        /* ਹੇਠਾਂ ਦਿੱਤੇ ਗਏ ਬਟਨਸ (Buttons Group) */
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* ਨਵਾਂ ਐਡਰੈੱਸ ਜੋੜਨ ਵਾਲਾ ਪ੍ਰੀਮੀਅਮ ਬਟਨ */
+        .add-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--deep-indigo);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .add-btn:hover {
+            background-color: #1d2b52;
+            box-shadow: 0 8px 20px rgba(44, 62, 110, 0.2);
+        }
+
+        /* ਪਿੱਛੇ ਜਾਣ ਵਾਲਾ ਲਿੰਕ (Back to Account) */
+        .back-link {
+            font-size: 14px;
+            color: var(--muted-teal);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--burnt-crimson);
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <h2>Address Book</h2>
-    <p>Manage your saved addresses here.</p>
-    <a href="profile.html">🔙 Back to My Account</a>
+
+    <div class="address-container">
+        <h2>Address Book</h2>
+        <p class="subtitle">Manage your saved addresses for heritage purchases</p>
+
+        <div class="address-card">
+            <div class="address-details">
+                <h3>Navjot Singh</h3>
+                <p>123 Heritage Lane,<br>Ludhiana, Punjab - 141001</p>
+            </div>
+            <div class="address-actions">
+                <a href="#" class="action-link edit">Edit</a>
+                <a href="#" class="action-link remove">Remove</a>
+            </div>
+        </div>
+
+        <div class="address-card">
+            <div class="address-details">
+                <h3>Arshdeep Kaur</h3>
+                <p>456 Phulkari Bazaar, Near Clock Tower,<br>Amritsar, Punjab - 143001</p>
+            </div>
+            <div class="address-actions">
+                <a href="#" class="action-link edit">Edit</a>
+                <a href="#" class="action-link remove">Remove</a>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="add-btn">Add New Address</button>
+            <a href="#" class="back-link">← Back to My Account</a>
+        </div>
+    </div>
+<script src="translator.js"></script>
 </body>
 </html>

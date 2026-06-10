@@ -1,32 +1,378 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-    <title>...</title>
-    <link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ILAVARTA</title>
+    <title>Handmade Punjabi Phulkari - ILAVARTA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Indigo Loom 100% Matching Theme Variables */
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--warm-off-white);
+            color: var(--deep-charcoal);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ਮੁੱਖ ਪ੍ਰੋਡਕਟ ਕੰਟੇਨਰ (ਵੱਡੀ ਸਕਰੀਨ ਵਾਲਾ ਲੇਆਊਟ) */
+        .product-container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(31, 37, 33, 0.08);
+            border: 1px solid rgba(201, 166, 107, 0.2);
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        /* ਪਿੱਛੇ ਜਾਣ ਵਾਲਾ ਲਿੰਕ */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--muted-teal);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--deep-indigo);
+        }
+
+        /* 2-ਕਾਲਮ ਗ੍ਰਿਡ (ਖੱਬੇ ਫੋਟੋ, ਸੱਜੇ ਡਿਟੇਲ) */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        /* --- ਖੱਬਾ ਪਾਸਾ: ਪ੍ਰੋਡਕਟ ਫੋਟੋ --- */
+        .product-image-section {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed #cbd5e1;
+            color: var(--metallic-gold);
+            position: relative;
+        }
+
+        .product-image-section i {
+            font-size: 80px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .product-image-section span {
+            color: var(--muted-teal);
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        /* --- ਸੱਜਾ ਪਾਸਾ: ਪ੍ਰੋਡਕਟ ਡਿਟੇਲਸ --- */
+        .product-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-tag {
+            color: var(--muted-teal);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: var(--deep-indigo);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        /* ਰੇਟਿੰਗ (Stars) */
+        .ratings {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .ratings i {
+            color: #fbbf24; /* Professional Star Gold */
+            font-size: 16px;
+        }
+
+        .ratings span {
+            color: #64748b;
+            margin-left: 8px;
+            font-weight: 500;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* ਕੀਮਤ (Price Section) */
+        .price-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .current-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--deep-charcoal);
+        }
+
+        .original-price {
+            font-size: 18px;
+            color: #94a3b8;
+            text-decoration: line-through;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        /* ਡਿਸਕ੍ਰਿਪਸ਼ਨ ਅਤੇ ਸਪੈਸੀਫਿਕੇਸ਼ਨ */
+        .description {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .specs-list li {
+            font-size: 14px;
+            color: var(--deep-charcoal);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .specs-list li i {
+            color: var(--muted-teal);
+            font-size: 14px;
+        }
+
+        /* ਐਕਸ਼ਨ ਬਟਨ (Add to Cart & Wishlist) */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 18px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Add to Cart ਬਟਨ */
+        .btn-cart {
+            flex: 2; /* ਇਹ ਬਟਨ ਵੱਡਾ ਹੋਵੇਗਾ */
+            background-color: var(--burnt-crimson);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 8px 20px rgba(156, 47, 59, 0.2);
+        }
+
+        .btn-cart:hover {
+            background-color: #82252F;
+            transform: translateY(-2px);
+        }
+
+        /* Wishlist ਬਟਨ */
+        .btn-wishlist {
+            flex: 1;
+            background-color: transparent;
+            color: var(--deep-indigo);
+            border: 2px solid var(--deep-indigo);
+        }
+
+        .btn-wishlist:hover {
+            background-color: var(--deep-indigo);
+            color: #ffffff;
+        }
+
+        /* Trust Badges (ਲਗਜ਼ਰੀ ਫੀਲ ਲਈ) */
+        .trust-badges {
+            display: flex;
+            gap: 20px;
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .trust-badge i {
+            color: var(--metallic-gold);
+            font-size: 16px;
+        }
+
+        /* --- Reviews Section --- */
+        .reviews-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 40px;
+        }
+
+        .reviews-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--deep-indigo);
+            margin-bottom: 20px;
+        }
+
+        .review-card {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--metallic-gold);
+        }
+
+        .review-card p {
+            font-size: 14px;
+            color: var(--deep-charcoal);
+            font-style: italic;
+            margin-top: 8px;
+        }
+    </style>
 </head>
 <body>
-    <main>
-    <h2>Handmade Punjabi Phulkari</h2>
-    <img src="phulkari.jpg" alt="Phulkari" width="300">
-    
-    <section>
-        <h3>Price: ₹1,500</h3>
-        <p>Description: A beautiful authentic handmade Phulkari from the heart of Punjab.</p>
-        <p>Specifications: Cotton fabric, Hand-embroidered, Washable.</p>
-        <button type="button">Add to Cart</button>
-        <button type="button">Add to Wishlist</button>
-    </section>
 
-    <section>
-        <h3>Reviews & Ratings</h3>
-        <p>⭐⭐⭐⭐⭐ - "Amazing quality, very authentic!"</p>
-    </section>
+    <div class="product-container">
+        
+        <a href="#" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Collections</a>
 
-    <br>
-    <a href="index.html">🔙 Back to Home Page</a>
-</main>
+        <div class="product-grid">
+            
+            <div class="product-image-section">
+                <i class="fa-solid fa-image"></i>
+                <span>Product Image Gallery (Upload Photo Here)</span>
+            </div>
+
+            <div class="product-details">
+                <div class="brand-tag">Authentic Heritage</div>
+                <h1 class="product-title">Handmade Punjabi Phulkari</h1>
+                
+                <div class="ratings">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                    <span>4.8 (124 Reviews)</span>
+                </div>
+
+                <div class="price-section">
+                    <span class="current-price">₹1,500</span>
+                    <span class="original-price">₹2,499</span>
+                </div>
+
+                <p class="description">
+                    A beautiful authentic handmade Phulkari from the heart of Punjab. Crafted meticulously by local artisans, this heritage piece brings traditional elegance directly to your wardrobe.
+                </p>
+
+                <ul class="specs-list">
+                    <li><i class="fa-solid fa-check"></i> Pure Premium Cotton Fabric</li>
+                    <li><i class="fa-solid fa-check"></i> 100% Hand-embroidered by Artisans</li>
+                    <li><i class="fa-solid fa-check"></i> Easily Washable & Durable</li>
+                </ul>
+
+                <div class="action-buttons">
+                    <button class="btn btn-cart">
+                        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-wishlist">
+                        <i class="fa-regular fa-heart"></i> Wishlist
+                    </button>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <i class="fa-solid fa-shield-halved"></i> Secure Checkout
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fa-solid fa-award"></i> 100% Authentic
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fa-solid fa-rotate-left"></i> Easy Returns
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <h3>Customer Reviews</h3>
+            <div class="review-card">
+                <div class="ratings" style="margin-bottom: 5px;">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <strong>Navjot Kaur</strong> <span style="color: #94a3b8; font-size: 12px; margin-left: 10px;"><i class="fa-solid fa-circle-check" style="color: var(--muted-teal);"></i> Verified Purchase</span>
+                <p>"Amazing quality, very authentic! The colors are so vibrant and the embroidery is perfect. Highly recommended."</p>
+            </div>
+        </div>
+
+    </div>
+<script src="translator.js"></script>
 </body>
 </html>

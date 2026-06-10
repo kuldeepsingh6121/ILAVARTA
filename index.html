@@ -1,81 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-    <title>...</title>
-    <link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ILAVARTA</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <title>Ilavarta | Discover the Center of Excellence</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Premium Google Fonts: Cinzel & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome CDN: Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Basic Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #ebe5e5; color: #333; }
+        
+        /* Header & Navigation */
+        header { background-color: #131921; color: #fff; padding: 12px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #D4AF37; }
+        
+        /* Hyper-Premium Royal Logo Text Styling */
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo span { 
+            font-family: 'Cinzel', serif; 
+            font-size: 28px; 
+            font-weight: 700; 
+            letter-spacing: 3px; 
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 50%, #B38728 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.6));
+        }
+        
+        /* Perfect Search Bar Layout */
+        .search-container { display: flex; flex: 0.6; max-width: 650px; height: 38px; }
+        .search-container input { flex: 1; padding: 0 15px; font-size: 14px; border: none; border-radius: 4px 0 0 4px; outline: none; }
+        .search-container button { background-color: #febd69; border: none; width: 42px; height: 100%; font-size: 16px; border-radius: 0 4px 4px 0; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; color: #131921; }
+        .search-container button:hover { background-color: #f3a847; }
+
+        /* Premium Nav Links Layout */
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 25px; font-size: 15px; font-weight: 500; transition: color 0.3s; display: flex; align-items: center; gap: 8px; position: relative; }
+        .nav-links a:hover { color: #febd69; }
+        .nav-links a i { font-size: 17px; color: #febd69; }
+
+        /* Cart Icon & Badge */
+        .cart-count { background-color: #f3a847; color: #131921; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 50%; position: absolute; top: -10px; right: -12px; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('images/logo.png') center/cover no-repeat;
+            background-color: #131921;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        /* Gold Gradient Header */
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.9));
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn-explore {
+            background-color: #D4AF37;
+            color: #000;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-explore:hover { background-color: #FFF3B0; transform: translateY(-2px); }
+        
+        /* Products & Deals Section */
+        .products-container, .deals-zone { padding: 40px 30px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .section-title, .highlight-text {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 10px;
+            text-align: center;
+            margin: 20px auto;
+            width: fit-content;
+        }
+        
+        .product-grid, .deals-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .product-card, .deal-item { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s; width: 280px; }
+        .product-card:hover, .deal-item:hover { transform: translateY(-5px); }
+        .product-card h3, .deal-item h3 { font-size: 20px; margin-bottom: 10px; }
+        .product-card p, .deal-item p { color: #666; font-size: 14px; margin-bottom: 15px; }
+        
+        .btn-buy, .deal-link { display: inline-block; background-color: #131921; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 14px; transition: background 0.3s; cursor: pointer; border: none; }
+        .btn-buy:hover, .deal-link:hover { background-color: #232f3e; }
+        
+        /* Footer Styling */
+        footer { background-color: #232f3e; color: #eaeded; font-size: 14px; margin-top: 50px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 40px 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+        .footer-section { flex: 1; min-width: 200px; }
+        .footer-section h4 { color: #fff; margin-bottom: 15px; font-size: 16px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+        
+        .footer-links a { display: block; color: #ccc; text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+        .footer-links a:hover { color: #febd69; text-decoration: underline; }
+        
+        /* Real Media Badge Icons Layout */
+        .social-icons { display: flex; gap: 15px; margin-top: 12px; }
+        .social-icons a { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff !important; font-size: 18px; text-decoration: none; transition: transform 0.3s ease, filter 0.3s ease; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        
+        /* Official Brand Colors */
+        .social-icons a.fb { background-color: #1877F2; } 
+        .social-icons a.ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); } 
+        .social-icons a.tw { background-color: #000000; padding: 10px; } /* Clean Black for X */
+        .social-icons a.tw svg { width: 16px; height: 16px; fill: #ffffff; vertical-align: middle; }
+        
+        .social-icons a:hover { transform: scale(1.15); filter: brightness(1.2); }
+        
+        .footer-bottom { background-color: #131a22; text-align: center; padding: 20px; font-size: 12px; border-top: 1px solid #3a4553; color: #999; }
+    </style>
 </head>
 <body>
-  <header>
-        <h2>ILAVARTA</h2>
-        <input type="text" placeholder="Search for products, brands...">
-        <button>Search</button>
-        <a href="profile.html"><button>My Account</button></a>
-        <a href="cart.html"><button>Cart</button></a>
+
+    <header class="navbar">
+        <div class="nav-container" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+            <div class="logo">
+                <img src="images/mainlogo.PNG" alt="Ilavarta Logo" style="height: 50px; vertical-align: middle;">
+                <span>ILAVARTA</span>
+            </div>
+
+            <!-- Balanced Search Bar (Long White Box, Compact Button) -->
+            <div class="search-container">
+                <input type="text" placeholder="Search for artifacts, brands, etc.">
+                <button type="submit" title="Search"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Premium Navigation Layout -->
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-house"></i> Home</a>
+                <a href="collections.html"><i class="fas fa-layer-group"></i> Collections</a>
+                <a href="login.html"><i class="fas fa-user"></i> Sign In</a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a>
+            </nav>
+        </div>
     </header>
 
-    <nav>
-        <nav>
-    Categories: 
-    <a href="mobiles.html">Mobiles</a> | 
-    <a href="fashion.html">Fashion</a> | 
-    <a href="handmade.html">Handmade</a> | 
-    <a href="offers.html">Offers</a>
-</nav>
-
+    <section class="hero">
+        <h1>Welcome to Ilavarta</h1>
+        <p>Premium handcrafted treasures from the heart of tradition.</p>
+        <button class="btn-explore" onclick="window.location.href='collections.html'">Explore Now</button>
+    </section>
+   
     <main>
-        <section>
-      <h3>Featured Products</h3>
-<p>
-    <a href="realme-pro-5g.html">Realme Pro 5G</a> | 
-    <a href="handmade-phulkari.html">Handmade Phulkari</a>
-</p>
+        <section class="deals-zone">
+            <h2 class="highlight-text">Exclusive Deals for You</h2>
+            <div class="deals-grid">
+                <div class="deal-item">
+                    <h3>Handicraft Fest</h3>
+                    <p>ਵਧੀਆ ਹੈਂਡਮੇਡ ਚੀਜ਼ਾਂ 'ਤੇ 30% ਦੀ ਛੂਟ</p>
+                    <a href="collections.html" class="deal-link">Shop Now</a>
+                </div>
+                <div class="deal-item">
+                    <h3>Limited Edition</h3>
+                    <p>ਘਰ ਦੀ ਸਜਾਵਟ ਲਈ ਨਵੇਂ ਡਿਜ਼ਾਈਨ</p>
+                    <a href="collections.html" class="deal-link">Explore</a>
+                </div>
+                <div class="deal-item">
+                    <h3>Best Sellers</h3>
+                    <p>ਸਭ ਤੋਂ ਵੱਧ ਪਸੰਦ ਕੀਤੇ ਗਏ ਆਰਟਵਰਕ</p>
+                    <a href="collections.html" class="deal-link">View All</a>
+                </div>
+            </div>
+        </section>
 
-<h3>Trending Products</h3>
-<p><a href="trending-items.html">Items trending near you...</a></p>
+        <section class="products-container">
+            <h2 class="section-title">Traditional Handicrafts</h2>
+            <div class="product-grid">
+                
+                <!-- 1. Phulkari Dupatta Card -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=400" alt="Phulkari" style="width:100%; height:200px; object-fit:cover; border-radius:5px; margin-bottom:15px;">
+                    <h3>Phulkari Dupatta</h3>
+                    <p>Authentic hand-embroidered elegance.</p>
+                    <button class="btn-buy" onclick="window.location.href='collections.html'">Shop Now</button>
+                </div>
 
-<h3>Top Sellers</h3>
-<p><a href="local-artisans.html">Meet our local artisans...</a></p>
+                <!-- 2. Terracotta Pottery Card -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=400" alt="Pottery" style="width:100%; height:200px; object-fit:cover; border-radius:5px; margin-bottom:15px;">
+                    <h3>Terracotta Pottery</h3>
+                    <p>Exquisite handcrafted clay art.</p>
+                    <button class="btn-buy" onclick="window.location.href='collections.html'">Shop Now</button>
+                </div>
 
-<h3>Offers & Deals</h3>
-<p><a href="special-discounts.html">Special discounts for you!</a></p> 
+                <!-- 3. Wooden Carving Card -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?q=80&w=400" alt="Wooden Carving" style="width:100%; height:200px; object-fit:cover; border-radius:5px; margin-bottom:15px;">
+                    <h3>Wooden Carvings</h3>
+                    <p>Traditional artistic home decor.</p>
+                    <button class="btn-buy" onclick="window.location.href='collections.html'">Shop Now</button>
+                </div>
+
+            </div>
         </section>
     </main>
-    <footer>
-    <hr>
-    <h3>Choose Language 🌐</h3>
-    <p>
-        <a href="#">English</a> | 
-        <a href="#">हिन्दी</a> | 
-        <a href="#">ਪੰਜਾਬੀ</a> | 
-        <a href="#">বাংলা</a> | 
-        <a href="#">తెలుగు</a> | 
-        <a href="#">मराठी</a> | 
-        <a href="#">தமிழ்</a> | 
-        <a href="#">اردو</a> | 
-        <a href="#">ગુજરાતી</a> | 
-        <a href="#">ಕನ್ನಡ</a> | 
-        <a href="#">ଓଡ଼ିଆ</a> | 
-        <a href="#">മലയാളം</a> | 
-        <a href="#">অসমীয়া</a> | 
-        <a href="#">मैथिली</a> | 
-        <a href="#">संताली</a> | 
-        <a href="#">कॉशुर</a> | 
-        <a href="#">नेपाली</a> | 
-        <a href="#">कोंकणी</a> | 
-        <a href="#">सिंधी</a> | 
-        <a href="#">डोगरी</a> | 
-        <a href="#">ꯃꯅꯤꯄꯨꯔꯤ</a> | 
-        <a href="#">बड़ो</a> | 
-        <a href="#">संस्कृतम्</a>
-    </p>
-    
-    <p>&copy; 2026 ILAVARTA Marketplace. All Rights Reserved.</p>
-</footer><p><a href="languages.html">Change Language</a></p>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ILAVARTA</h4>
+                <p style="color: #aaa; font-size: 14px; line-height: 1.8;">
+                    Preserving the rich heritage<br>
+                    and traditional handcrafted<br>
+                    treasures of Punjab.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="collections.html">Shop Collections</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/18ipri1xYg/?mibextid=wwXIfr" target="_blank" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/official_ilavarta?utm_source=qr" target="_blank" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <!-- Bulletproof Inline SVG for X (Twitter) -->
+                    <a href="https://x.com/ilavarta?s=11" target="_blank" class="tw" title="Twitter (X)">
+                        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 ILAVARTA. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
 </body>
 </html>

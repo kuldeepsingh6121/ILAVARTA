@@ -9,5 +9,21 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kuldeepsingh6121/ILAVARTA.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kuldeepsingh6121/ILAVARTA/issues"
+  },
+  "homepage": "https://github.com/kuldeepsingh6121/ILAVARTA#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.0"
+  }
 }

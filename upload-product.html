@@ -1,22 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-    <title>...</title>
-    <link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ILAVARTA</title>
+    <title>Upload New Product - ILAVARTA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Indigo Loom Luxury Theme Variables */
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ਪੂਰੇ ਪੇਜ ਨੂੰ ਸੈਂਟਰ ਵਿੱਚ ਲਿਆਉਣ ਲਈ */
+        body {
+            background-color: var(--warm-off-white);
+            color: var(--deep-charcoal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* ਮੁੱਖ ਫਾਰਮ ਕਾਰਡ (Centered Box) */
+        .upload-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 550px; /* ਬਿਲਕੁਲ ਸੰਤੁਲਿਤ ਚੌੜਾਈ */
+            padding: 45px 40px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(31, 37, 33, 0.06);
+            border: 1px solid rgba(201, 166, 107, 0.25);
+        }
+
+        /* ਹੈਡਰ ਸਟਾਈਲਿੰਗ */
+        .card-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .card-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-indigo);
+            font-size: 30px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .card-header h2 i {
+            color: var(--metallic-gold);
+        }
+
+        .card-header p {
+            color: var(--muted-teal);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ਇਨਪੁਟ ਗਰੁੱਪ */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--deep-charcoal);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ਆਈਕਨ ਵਾਲੇ ਇਨਪੁਟ ਬਾਕਸ ਦਾ ਸਿਸਟਮ */
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .input-wrapper input, 
+        .input-wrapper textarea {
+            width: 100%;
+            padding: 14px 16px 14px 45px; /* ਖੱਬੇ ਪਾਸੇ ਆਈਕਨ ਲਈ ਜਗ੍ਹਾ ਛੱਡੀ */
+            font-size: 15px;
+            color: var(--deep-charcoal);
+            background-color: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        /* ਟੈਕਸਟ-ਏਰੀਆ (Description) ਲਈ ਖ਼ਾਸ ਸੈਟਿੰਗ */
+        .input-wrapper textarea {
+            padding-top: 14px;
+            height: 120px;
+            resize: none; /* ਯੂਜ਼ਰ ਬਾਕਸ ਨੂੰ ਖਿੱਚ ਕੇ ਟੇਢਾ-ਮੇਢਾ ਨਾ ਕਰ ਸਕੇ */
+        }
+
+        .input-wrapper textarea + i {
+            top: 22px; /* ਟੈਕਸਟ-ਏਰੀਆ ਵਿੱਚ ਆਈਕਨ ਨੂੰ ਉੱਪਰ ਰੱਖਣ ਲਈ */
+        }
+
+        /* Focus Glow Effect */
+        .input-wrapper input:focus,
+        .input-wrapper textarea:focus {
+            background-color: #ffffff;
+            border-color: var(--metallic-gold);
+            box-shadow: 0 0 0 4px rgba(201, 166, 107, 0.15);
+        }
+
+        /* --- ਕਸਟਮ ਫਾਈਲ ਅਪਲੋਡ ਬਾਕਸ (Ultra Premium Dropzone Style) --- */
+        .file-upload-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        /* ਅਸਲੀ ਬਦਸੂਰਤ ਬ੍ਰਾਊਜ਼ਰ ਬਟਨ ਨੂੰ ਛੁਪਾਉਣ ਲਈ */
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* ਇਹ ਸਾਡਾ ਨਵਾਂ ਖੂਬਸੂਰਤ ਅਪਲੋਡ ਬਾਕਸ ਹੈ */
+        .custom-file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 30px 20px;
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .custom-file-upload i {
+            font-size: 32px;
+            color: var(--muted-teal);
+            transition: transform 0.3s ease;
+        }
+
+        .custom-file-upload span {
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        /* ਹੋਵਰ ਕਰਨ ਤੇ ਅਪਲੋਡ ਬਾਕਸ ਦਾ ਐਨੀਮੇਸ਼ਨ */
+        .file-upload-wrapper:hover .custom-file-upload {
+            border-color: var(--metallic-gold);
+            background-color: rgba(201, 166, 107, 0.05);
+        }
+
+        .file-upload-wrapper:hover .custom-file-upload i {
+            transform: translateY(-3px); /* ਆਈਕਨ ਹਲਕਾ ਜਿਹਾ ਉੱਪਰ ਉੱਠੇਗਾ */
+            color: var(--deep-indigo);
+        }
+
+        /* --- ਪਬਲਿਸ਼ ਬਟਨ (Burnt Crimson CTA) --- */
+        .publish-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--burnt-crimson);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .publish-btn:hover {
+            background-color: #82252F;
+            box-shadow: 0 10px 25px rgba(156, 47, 59, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .publish-btn:active {
+            transform: translateY(1px);
+        }
+    </style>
 </head>
 <body>
-    <main>
-    <h2>Upload New Product</h2>
-    <form>
-        Product Name: <input type="text"><br><br>
-        Price: <input type="number"><br><br>
-        Upload Image: <input type="file"><br><br>
-        Description: <textarea></textarea><br><br>
-        <button type="submit">Publish Product</button>
-    </form>
-</main>
+
+    <div class="upload-card">
+        
+        <div class="card-header">
+            <h2><i class="fa-solid fa-cloud-arrow-up"></i> Add Product</h2>
+            <p>Publish a new heritage masterpiece to your store</p>
+        </div>
+
+        <form action="#" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-tag"></i>
+                    <input type="text" id="productName" name="productName" placeholder="e.g. Handmade Punjabi Phulkari" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">Price (INR)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <input type="number" id="productPrice" name="productPrice" placeholder="e.g. 1500" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Product Image</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" id="productImage" name="productImage" accept="image/*" required>
+                    <div class="custom-file-upload">
+                        <i class="fa-regular fa-images"></i>
+                        <span>Click or Drag image here to upload</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="productDesc">Description & Specs</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-align-left"></i>
+                    <textarea id="productDesc" name="productDesc" placeholder="Describe the heritage craft, material, and dimensions..." required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="publish-btn">
+                <i class="fa-solid fa-circle-check"></i> Publish Product
+            </button>
+            
+        </form>
+    </div>
+<script src="translator.js"></script>
 </body>
 </html>

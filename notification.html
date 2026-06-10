@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - ILAVARTA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        body { background-color: var(--warm-off-white); padding: 40px 20px; display: flex; justify-content: center; min-height: 100vh; }
+        .notif-wrapper { width: 100%; max-width: 700px; }
+
+        .notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .notif-header h2 { font-family: 'Playfair Display', serif; color: var(--deep-indigo); font-size: 32px; }
+
+        /* ਨੋਟੀਫਿਕੇਸ਼ਨ ਕਾਰਡ */
+        .notif-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .notif-card:hover { border-color: var(--metallic-gold); box-shadow: 0 10px 20px rgba(201, 166, 107, 0.1); }
+
+        /* Unread Dot */
+        .unread-dot { width: 10px; height: 10px; background-color: var(--burnt-crimson); border-radius: 50%; position: absolute; left: -20px; }
+
+        .notif-icon { width: 50px; height: 50px; background: rgba(201, 166, 107, 0.1); color: var(--metallic-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+        .notif-content h4 { font-size: 15px; color: var(--deep-indigo); margin-bottom: 4px; }
+        .notif-content p { font-size: 13px; color: #64748b; }
+        .notif-time { font-size: 11px; color: #94a3b8; margin-top: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="notif-wrapper">
+    <div class="notif-header">
+        <h2><i class="fa-solid fa-bell" style="color: var(--metallic-gold);"></i> Notifications</h2>
+        <a href="profile.html" style="color: var(--muted-teal); font-weight: 600; text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="notif-card">
+        <div class="unread-dot"></div>
+        <div class="notif-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <div class="notif-content">
+            <h4>Order Shipped!</h4>
+            <p>Your heritage Phulkari is on its way to your doorstep.</p>
+            <span class="notif-time"><i class="fa-regular fa-clock"></i> 2 hours ago</span>
+        </div>
+    </div>
+
+    <div class="notif-card" style="opacity: 0.8;">
+        <div class="notif-icon" style="background: #f1f5f9; color: #64748b;"><i class="fa-solid fa-tag"></i></div>
+        <div class="notif-content">
+            <h4>Price Drop Alert</h4>
+            <p>The Jutti you liked is now available at a lower price.</p>
+            <span class="notif-time"><i class="fa-regular fa-clock"></i> Yesterday</span>
+        </div>
+    </div>
+
+</div>
+<script src="translator.js"></script>
+</body>
+</html>

@@ -1,24 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  <meta charset="UTF-8">
-    <title>...</title>
-    <link rel="stylesheet" href="style.css">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ILAVARTA</title>
+    <title>My Account - ILAVARTA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Indigo Loom 100% Matching Theme Variables */
+        :root {
+            --deep-indigo: #2C3E6E;
+            --muted-teal: #4A7C6F;
+            --burnt-crimson: #9C2F3B;
+            --warm-off-white: #F5F0E8;
+            --deep-charcoal: #1F2521;
+            --metallic-gold: #C9A66B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--warm-off-white);
+            color: var(--deep-charcoal);
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* ਮੁੱਖ ਅਕਾਊਂਟ ਕੰਟੇਨਰ */
+        .account-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* ਟੌਪ ਪ੍ਰੋਫਾਈਲ ਸਮਰੀ (Top Profile Summary) */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        /* ਯੂਜ਼ਰ ਦਾ ਅਵਤਾਰ (User Avatar Icon) */
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background-color: var(--deep-indigo);
+            color: var(--metallic-gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            box-shadow: 0 10px 20px rgba(44, 62, 110, 0.2);
+        }
+
+        .user-details h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-indigo);
+            font-size: 32px;
+            margin-bottom: 4px;
+        }
+
+        .user-details p {
+            color: var(--muted-teal);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* ਲੌਗਆਊਟ ਬਟਨ */
+        .logout-btn {
+            position: absolute;
+            right: 0;
+            top: 10px;
+            padding: 10px 20px;
+            background-color: transparent;
+            color: var(--burnt-crimson);
+            border: 1.5px solid var(--burnt-crimson);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--burnt-crimson);
+            color: #ffffff;
+            box-shadow: 0 5px 15px rgba(156, 47, 59, 0.2);
+        }
+
+        /* --- DASHBOARD GRID (ਆਪਸ਼ਨਜ਼ ਲਈ ਕਾਰਡਸ) --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* ਪ੍ਰੋਫੈਸ਼ਨਲ ਮੇਨੂ ਕਾਰਡ */
+        .menu-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-decoration: none;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(31, 37, 33, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ਹੋਵਰ ਇਫੈਕਟ (ਜਦੋਂ ਮਾਊਸ ਉੱਪਰ ਜਾਵੇਗਾ) */
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--metallic-gold);
+            box-shadow: 0 15px 35px rgba(201, 166, 107, 0.12);
+        }
+
+        /* ਕਾਰਡ ਦੇ ਅੰਦਰਲਾ ਆਈਕਨ ਬਾਕਸ */
+        .menu-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(44, 62, 110, 0.06);
+            color: var(--deep-indigo);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover .menu-icon {
+            background-color: var(--deep-indigo);
+            color: var(--metallic-gold);
+        }
+
+        /* ਟੈਕਸਟ ਡਿਟੇਲਸ */
+        .menu-text h3 {
+            font-size: 18px;
+            color: var(--deep-indigo);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .menu-text p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* ਛੋਟਾ ਐਰੋ (Arrow) ਜੋ ਸੱਜੇ ਪਾਸੇ ਹੋਵੇਗਾ */
+        .menu-card::after {
+            content: '\f105'; /* Font Awesome Right Arrow */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #cbd5e1;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover::after {
+            color: var(--metallic-gold);
+            right: 20px; /* ਹੋਵਰ ਕਰਨ 'ਤੇ ਤੀਰ ਥੋੜ੍ਹਾ ਅੱਗੇ ਹੋਵੇਗਾ */
+        }
+
+        /* ਬੈਕ ਟੂ ਹੋਮ ਲਿੰਕ */
+        .back-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--muted-teal);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .back-home-link:hover {
+            color: var(--deep-indigo);
+        }
+    </style>
 </head>
 <body>
-    <main>
-    <h2>My Account</h2>
-    <hr>
-    <ul>
-      <li><a href="user-profile.html">User Profile</a></li>
-        <li><a href="address-book.html">Address Book</a></li>
-        <li><a href="order-history.html">Order History</a></li>
-        <li><a href="wishlist.html">Wishlist</a></li>
-    </ul>
-    <br>
-    <a href="index.html">🔙 Back to Home Page</a>
-</main>
+
+    <div class="account-container">
+        
+        <div class="profile-header">
+            <div class="avatar-circle">
+                <i class="fa-solid fa-user-tie"></i> </div>
+            <div class="user-details">
+                <h1>Welcome, User</h1>
+                <p>Manage your heritage profile and orders.</p>
+            </div>
+            <button class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <a href="#" class="menu-card">
+                <div class="menu-icon"><i class="fa-solid fa-id-card"></i></div>
+                <div class="menu-text">
+                    <h3>User Profile</h3>
+                    <p>Edit your personal information and password.</p>
+                </div>
+            </a>
+
+            <a href="#" class="menu-card">
+                <div class="menu-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div class="menu-text">
+                    <h3>Address Book</h3>
+                    <p>Manage your delivery and billing addresses.</p>
+                </div>
+            </a>
+
+            <a href="#" class="menu-card">
+                <div class="menu-icon"><i class="fa-solid fa-box-open"></i></div>
+                <div class="menu-text">
+                    <h3>Order History</h3>
+                    <p>Track, return, or buy things again.</p>
+                </div>
+            </a>
+
+            <a href="#" class="menu-card">
+                <div class="menu-icon"><i class="fa-solid fa-heart"></i></div>
+                <div class="menu-text">
+                    <h3>Wishlist</h3>
+                    <p>View your saved heritage products.</p>
+                </div>
+            </a>
+
+        </div>
+
+        <a href="#" class="back-home-link">
+            <i class="fa-solid fa-house"></i> Back to Home Page
+        </a>
+
+    </div>
+<script src="translator.js"></script>
 </body>
 </html>

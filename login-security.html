@@ -1,0 +1,329 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    /* --- आपके दिए गए प्रीमियम कलर्स --- */
+    :root {
+        --c-indigo: #2C3E6E;        /* Deep Indigo */
+        --c-teal: #4A7C6F;          /* Muted Teal-Sage */
+        --c-crimson: #9C2F3B;       /* Burnt Crimson */
+        --c-offwhite: #F5F0E8;      /* Warm Off-White */
+        --c-charcoal: #1F2521;      /* Deep Charcoal */
+        --c-gold: #C9A66B;          /* Metallic Gold Thread */
+        
+        --font-heading: 'Playfair Display', serif;
+        --font-body: 'Plus Jakarta Sans', sans-serif;
+        --shadow-luxury: 0 10px 30px rgba(31, 37, 33, 0.08);
+        --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* --- मुख्य कंटेनर --- */
+    .heritage-security-wrapper {
+        background-color: var(--c-offwhite);
+        border: 1px solid rgba(201, 166, 107, 0.3); /* हल्का गोल्ड बॉर्डर */
+        border-radius: 24px;
+        padding: 48px;
+        max-width: 850px;
+        margin: 0 auto;
+        font-family: var(--font-body);
+        color: var(--c-charcoal);
+        box-shadow: var(--shadow-luxury);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* बैकग्राउंड में एक रॉयल टच (Subtle pattern overlay) */
+    .heritage-security-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 6px;
+        background: linear-gradient(90deg, var(--c-indigo), var(--c-gold), var(--c-teal));
+    }
+
+    /* --- हेडर्स --- */
+    .sect-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 40px;
+    }
+    .sect-header h2 {
+        font-family: var(--font-heading);
+        font-size: 32px;
+        color: var(--c-indigo);
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+    .sect-header p {
+        color: rgba(31, 37, 33, 0.6);
+        margin: 6px 0 0 0;
+        font-size: 15px;
+    }
+
+    .sub-heading {
+        font-family: var(--font-heading);
+        font-size: 22px;
+        color: var(--c-charcoal);
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* --- एडवांस फ्लोटिंग इनपुट फील्ड्स --- */
+    .form-row { display: flex; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+    .form-group { position: relative; flex: 1; min-width: 250px; }
+    
+    .floating-input {
+        width: 100%;
+        padding: 18px 20px 14px;
+        font-size: 16px;
+        font-family: var(--font-body);
+        color: var(--c-charcoal);
+        background: rgba(255, 255, 255, 0.6);
+        border: 2px solid rgba(44, 62, 110, 0.1);
+        border-radius: 12px;
+        outline: none;
+        transition: var(--transition-smooth);
+        box-sizing: border-box;
+    }
+    
+    .floating-label {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        font-size: 15px;
+        color: rgba(31, 37, 33, 0.5);
+        pointer-events: none;
+        transition: var(--transition-smooth);
+        font-weight: 500;
+    }
+
+    .floating-input:focus, .floating-input:not(:placeholder-shown) {
+        border-color: var(--c-gold);
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(201, 166, 107, 0.1);
+    }
+
+    .floating-input:focus ~ .floating-label, 
+    .floating-input:not(:placeholder-shown) ~ .floating-label {
+        top: 6px;
+        font-size: 11px;
+        color: var(--c-indigo);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* --- लक्ज़री बटन्स --- */
+    .btn-royal {
+        background: var(--c-indigo);
+        color: var(--c-offwhite);
+        padding: 16px 32px;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+    .btn-royal::after {
+        content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+        background: var(--c-gold); z-index: -1;
+        transform: scaleY(0); transform-origin: bottom center; transition: var(--transition-smooth);
+    }
+    .btn-royal:hover::after { transform: scaleY(1); }
+    .btn-royal:hover { color: var(--c-charcoal); box-shadow: 0 8px 20px rgba(201, 166, 107, 0.4); }
+
+    /* --- कस्टम 2FA टॉगल (Teal Sage Color) --- */
+    .feature-card {
+        background: #ffffff;
+        border: 1px solid rgba(44, 62, 110, 0.08);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition-smooth);
+        margin-bottom: 40px;
+    }
+    .feature-card:hover { border-color: var(--c-gold); transform: translateY(-2px); box-shadow: var(--shadow-luxury); }
+    
+    .switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+        position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+        background-color: rgba(31, 37, 33, 0.2); transition: .4s; border-radius: 34px;
+    }
+    .slider:before {
+        position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px;
+        background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider { background-color: var(--c-teal); }
+    input:checked + .slider:before { transform: translateX(26px); }
+
+    /* --- एक्टिव सेशन्स (डिवाइस कार्ड्स) --- */
+    .session-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .session-item {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 20px; background: rgba(255, 255, 255, 0.5);
+        border-left: 4px solid var(--c-teal); border-radius: 12px;
+        transition: var(--transition-smooth);
+    }
+    .session-item:hover { background: #ffffff; box-shadow: var(--shadow-luxury); }
+    .session-item.inactive { border-left-color: rgba(31, 37, 33, 0.2); }
+    
+    .device-info { display: flex; align-items: center; gap: 16px; }
+    .device-icon {
+        width: 48px; height: 48px; background: var(--c-offwhite);
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        color: var(--c-indigo); border: 1px solid rgba(201, 166, 107, 0.3);
+    }
+    .device-text h4 { margin: 0 0 4px 0; font-size: 16px; color: var(--c-charcoal); }
+    .device-text p { margin: 0; font-size: 13px; color: rgba(31, 37, 33, 0.6); }
+    .badge {
+        background: rgba(74, 124, 111, 0.15); color: var(--c-teal);
+        padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* --- डेंजर ज़ोन (Burnt Crimson) --- */
+    .danger-zone {
+        border: 2px dashed rgba(156, 47, 59, 0.3);
+        background: rgba(156, 47, 59, 0.03);
+        border-radius: 16px; padding: 32px;
+        position: relative;
+    }
+    .danger-zone h3 { color: var(--c-crimson); margin-top: 0; }
+    .btn-danger {
+        background: transparent; color: var(--c-crimson); border: 2px solid var(--c-crimson);
+        padding: 14px 28px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: var(--transition-smooth);
+    }
+    .btn-danger:hover { background: var(--c-crimson); color: #ffffff; box-shadow: 0 8px 20px rgba(156, 47, 59, 0.3); }
+
+    .hr-divider { border: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(201, 166, 107, 0.4), transparent); margin: 40px 0; }
+</style>
+
+<div class="heritage-security-wrapper">
+    
+    <div class="sect-header">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--c-indigo)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <div>
+            <h2>Login & Security</h2>
+            <p>Manage your credentials and advanced account protection.</p>
+        </div>
+    </div>
+
+    <div>
+        <h3 class="sub-heading">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--c-gold)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Update Password
+        </h3>
+        
+        <div class="form-row">
+            <div class="form-group" style="flex: 100%;">
+                <input type="password" class="floating-input" placeholder=" ">
+                <label class="floating-label">Current Password</label>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <input type="password" class="floating-input" placeholder=" ">
+                <label class="floating-label">New Password</label>
+            </div>
+            <div class="form-group">
+                <input type="password" class="floating-input" placeholder=" ">
+                <label class="floating-label">Confirm New Password</label>
+            </div>
+        </div>
+        <button class="btn-royal">
+            Save Password 
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+    </div>
+
+    <hr class="hr-divider">
+
+    <div>
+        <h3 class="sub-heading">Advanced Protection</h3>
+        <div class="feature-card">
+            <div>
+                <h4 style="margin: 0 0 8px 0; font-size: 18px; color: var(--c-charcoal);">Two-Factor Authentication (2FA)</h4>
+                <p style="margin: 0; color: rgba(31, 37, 33, 0.6); font-size: 14px;">Secure your account with an additional layer of verification.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px;">
+        <div class="form-row">
+            <div class="form-group">
+                <input type="email" class="floating-input" placeholder=" ">
+                <label class="floating-label">Recovery Email Address</label>
+            </div>
+            <div class="form-group">
+                <input type="tel" class="floating-input" placeholder=" ">
+                <label class="floating-label">Recovery Phone Number</label>
+            </div>
+        </div>
+    </div>
+
+    <hr class="hr-divider">
+
+    <div>
+        <h3 class="sub-heading">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--c-gold)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Active Sessions
+        </h3>
+        <div class="session-list">
+            <div class="session-item">
+                <div class="device-info">
+                    <div class="device-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <div class="device-text">
+                        <h4>MacBook Pro 16" - Safari</h4>
+                        <p>Ludhiana, India • IP: 192.168.1.45</p>
+                    </div>
+                </div>
+                <span class="badge">Active Now</span>
+            </div>
+            
+            <div class="session-item inactive">
+                <div class="device-info">
+                    <div class="device-icon" style="color: rgba(31, 37, 33, 0.4); border-color: rgba(31, 37, 33, 0.1);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <div class="device-text">
+                        <h4>Apple iPhone 14 Pro</h4>
+                        <p>Delhi, India • Last accessed 3 hours ago</p>
+                    </div>
+                </div>
+                <button style="background: none; border: none; color: var(--c-crimson); font-weight: 600; cursor: pointer;">Revoke</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="danger-zone">
+        <h3 class="sub-heading" style="color: var(--c-crimson); margin-bottom: 12px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--c-crimson)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Danger Zone
+        </h3>
+        <p style="color: rgba(156, 47, 59, 0.8); margin-bottom: 24px; font-size: 15px;">
+            Permanently delete your account and all associated data. This action is irreversible and cannot be undone.
+        </p>
+        <button class="btn-danger">Permanently Delete Account</button>
+    </div>
+
+</div>
